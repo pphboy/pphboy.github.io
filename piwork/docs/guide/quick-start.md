@@ -28,15 +28,7 @@ When **Open Piwork** becomes available, click it to open Piwork in your browser.
 
 ## 3. Complete first-time setup
 
-On your first visit, follow the steps in Piwork:
-
-1. **Create an administrator:** enter the account, password, and password confirmation, then sign in.
-2. **Configure an AI model:** in **Quick setup**, enter your own API Key. Open **Advanced settings** to set the model ID, API type, and Base URL, or select a saved model.
-3. Select **Save and continue**, wait for the required components to show **Ready**, then select **Open workbench**.
-
-One-click launch starts the environment. Your first visit still includes account and model setup; you supply your own model credentials.
-
-<WorkShot src="/screenshots/product/first-setup.png" :width="952" :height="820" alt="The real administrator setup page, with empty account and password fields" caption="Complete initial setup in Piwork. Your account and model configuration are retained in this installation." />
+Piwork opens its first-time model setup directly in the browser. Enter your model details and API key, or select a saved model. Click **Save and continue**. Piwork prepares the runtime and opens the Workspace once the required components are ready. Future starts reuse the installation and its model configuration.
 
 ## 4. Open your first Work
 

@@ -2,13 +2,13 @@
 
 [English](/guide/ai-models.html) | **简体中文**
 
-统一 Linux 应用已包含 Core、网页工作台、Admin 与首次引导，CLI 为独立可选工具。旧固定镜像保留原有能力，修改文档或重启旧 Agent 不会升级它；升级前先阅读本页的数据与 Work 迁移说明。
+统一 Linux 应用已包含 Core、网页工作台、Core 设置与首次引导，CLI 为独立可选工具。旧固定镜像保留原有能力，修改文档或重启旧 Agent 不会升级它；升级前先阅读本页的数据与 Work 迁移说明。
 
-平台镜像状态以 `deploy/docker/release.json` 为准。`candidate` 引用需要先构建或加载匹配的本地镜像，不代表 DockerHub 已可取得；Web base 的独立发布也不代表平台镜像已发布。已有安装先备份停止后的 Core 数据和受管卷，再配套更新 Core/Console、兼容 Agent/helper 和客户端；既有 Work 更换镜像仍由所有者显式 Apply。
+平台镜像状态以 `deploy/docker/release.json` 为准。`candidate` 引用需要先构建或加载匹配的本地镜像，不代表 DockerHub 已可取得；Web base 的独立发布也不代表平台镜像已发布。已有安装先备份停止后的 Core 数据和受管卷，再配套更新 Core、兼容 Agent/helper 和客户端；既有 Work 更换镜像仍由所有者显式 Apply。
 
 ## 添加与选择
 
-在 Serve UI 的 **AI models** 填写 **Model ID、API type、Base URL 和 API Key**，即可保存一条完整模型配置。显示名称可选，省略时使用完整 Model ID；型号和显示名最多 256 个字符。无需先创建 Provider，也无需填写能力 JSON。同一 Model ID 可以配置多个独立连接。
+在 Desktop 打开 **··· → 设置 → 模型库**，填写 **Model ID、API type、Base URL 和 API Key**，即可保存一条完整模型配置。显示名称可选，省略时使用完整 Model ID；型号和显示名最多 256 个字符。无需先创建 Provider，也无需填写能力 JSON。同一 Model ID 可以配置多个独立连接。
 
 支持 **OpenAI Responses** 与 **Anthropic Messages**。Responses 填 API base，例如 `https://gateway.example.invalid/v1`，系统追加 `/responses`。Messages 可填服务根地址或末尾 `/v1`，有无尾斜杠均生成一个 `/v1/messages`，网关路径前缀保留。不要填写完整请求路径；除 loopback HTTP 外要求 HTTPS，拒绝 URL 内嵌凭据、查询和 fragment。
 
@@ -30,11 +30,11 @@ Key 只写不读。编辑时留空保留原 Key，填写完整新 Key 只轮换�
 
 Test 是辅助诊断，不是保存、启用或选择的门槛。404、认证、网络或协议失败不会阻止保存结构合法的配置。Test 不保存草稿、不改变默认、不启动 Work 或创建对话；成功也不证明流式、工具或 Thinking 能力。
 
-**Back to configuration** 聚焦错误字段并保留草稿。弹窗区分未开始、请求失败、结果未确认和已收到回复；供应商认证失败不注销管理员，Core/Console 会话失效才要求重新登录。关闭后晚到响应不重开弹窗，**View test result** 只查看原结果；修改或重读配置会标记结果陈旧。**Read current data、Configure runtime** 在页头，**All models** 返回模型列表。
+**Back to configuration** 聚焦错误字段并保留草稿。弹窗区分未开始、请求失败、结果未确认和已收到回复；供应商认证失败和其他连接失败会分别显示。关闭后晚到响应不重开弹窗，**View test result** 只查看原结果；修改或重读配置会标记结果陈旧。**Read current data、Configure runtime** 在页头，**All models** 返回模型列表。
 
 ## Runtime、Work 与 Thinking
 
-在 **Admin → Quick setup** 填写或选择模型，再点击 **Save and continue**；完整 **Runtime** 页也可选择已保存模型，无需再次输入 Key。Agent 镜像由目标 Core 的发行版本固定，没有手填、选择或高级覆盖；显式保存才采用当前发行引用，仅影响后续新 Work，读取或启动不会改写旧 Runtime 或已有 Work。添加模型不改变默认；**Use for future Work** 仅更新新 Work 的默认模型并保留其他设置。已有 Work 和 Chat override 不变，自动 Service 请求使用 active Work 默认值。Work default 选项、响应设置和输入区域显示实际捕获的 Model ID，目录改名不暗示已有 Work 已采用新型号。
+首次打开时填写或选择模型，再点击 **保存并继续**。已有安装从 **··· → 设置 → 运行环境** 选择已保存模型，无需再次输入 Key。Agent 镜像由目标 Core 的发行版本固定，没有手填、选择或高级覆盖；显式保存才采用当前发行引用，仅影响后续新 Work，读取或启动不会改写旧 Runtime 或已有 Work。添加模型不改变默认；**Use for future Work** 仅更新新 Work 的默认模型并保留其他设置。已有 Work 和 Chat override 不变，自动 Service 请求使用 active Work 默认值。Work default 选项、响应设置和输入区域显示实际捕获的 Model ID，目录改名不暗示已有 Work 已采用新型号。
 
 已知模型保留 SDK 的真实 Thinking 档位与协议映射，不新增管理员默认 Thinking。未知或自定义模型的 `thinkingAvailability` 为 `unknown`，没有确认档位；**Normal** 使用 `thinkingLevel: null`，表示未额外请求 Thinking。普通请求省略未确认参数，不代表供应商内部推理被关闭。未知默认模型的新 Session 可以直接普通发送。
 
@@ -52,6 +52,6 @@ Work 包保留非秘密模型要求与原 Thinking 事实（含 Normal/null）�
 
 ## 管理员 API
 
-接口位于已认证的 `/api/v1/admin`：`POST /models` 原子创建完整配置，`GET /models` 与 `GET /models/:id` 读取平铺列表/详情，`PATCH /models/:id` 局部修改；`POST /models/:id/enable`、`POST /models/:id/disable` 与 `DELETE /models/:id` 管理生命周期，`POST /model-tests` 测试完整草稿或保存项的字段覆盖。准确字段见[英文接口说明](/guide/ai-models.html#administrator-api)及现行 schema。
+安装所有者在 Desktop 管理模型。Core 的 `/api/v1/admin` 模型接口沿用所有者访问规则。`POST /models` 原子创建完整配置，`GET /models` 与 `GET /models/:id` 读取平铺列表/详情，`PATCH /models/:id` 局部修改；`POST /models/:id/enable`、`POST /models/:id/disable` 与 `DELETE /models/:id` 管理生命周期，`POST /model-tests` 测试完整草稿或保存项的字段覆盖。准确字段见[英文接口说明](/guide/ai-models.html#administrator-api)及现行 schema。
 
-公开 DTO 不含 Provider 字段、能力 JSON 或秘密。普通用户只能选择获准模型，不能使用管理员管理接口；旧 Provider 路由仅为兼容现有集成保留，新界面不依赖它们。
+公开 DTO 不含 Provider 字段、能力 JSON 或秘密。Work Chat 提供当前 Work 可用的模型。旧 Provider 路由仅为兼容现有集成保留，新界面不依赖它们。

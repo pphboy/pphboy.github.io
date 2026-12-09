@@ -28,15 +28,7 @@ description: 下载、启动、完成首次设置，打开你的第一个 Work�
 
 ## 3. 完成首次设置
 
-首次进入网页时，按页面提示：
-
-1. **创建管理员**：填写账号、密码及确认密码，然后正常登录。
-2. **配置 AI 模型**：在 **Quick setup** 中填写自己的 API Key；展开 **Advanced settings** 可设置模型 ID、API 类型和 Base URL。已有模型也可直接选用。
-3. 点击 **Save and continue**，等待页面显示所需组件均为 **Ready**，再点击 **Open workbench**。
-
-一键启动负责打开运行环境。首次使用仍需完成账号和模型设置；模型凭据由你自行提供。
-
-<WorkShot src="/screenshots/product/first-setup.png" :width="952" :height="820" alt="真实 Piwork 首次管理员创建页面，账号与密码输入框为空" caption="在 Piwork 网页中完成首次设置。账号和模型配置会在同一安装中保留。" />
+Piwork 会直接在浏览器打开首次模型设置。填写模型信息和 API Key，或选用已保存的模型，然后点击 **保存并继续**。所需组件就绪后，Piwork 会打开工作台。以后启动会复用同一安装和模型配置。
 
 ## 4. 打开第一个 Work
 

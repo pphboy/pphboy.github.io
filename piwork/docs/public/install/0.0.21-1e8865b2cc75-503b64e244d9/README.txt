@@ -1,0 +1,5 @@
+Piwork 0.0.21-1e8865b2cc75-503b64e244d9
+State: published
+Source: 1e8865b2cc75e6fb50d6b5ad6eb58eb8c0f6bc44
+Input SHA256: 503b64e244d90ab3ac1f9750c9860ed2f54a497dcea204ba4df38682fc7fca14
+Registry identities and anonymous image readability verified.

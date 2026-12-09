@@ -2,11 +2,11 @@
 
 **English** | [简体中文](/zh/guide/ai-models.html)
 
-The unified Linux application includes Core, the web workbench, Admin and first-time setup. CLI is optional. Older fixed images retain their original capabilities; changing a document or restarting an old Agent does not upgrade it. See the existing-data guidance below before upgrading.
+The unified Linux application includes Core, the web workbench, Core Settings and first-time setup. CLI is optional. Older fixed images retain their original capabilities; changing a document or restarting an old Agent does not upgrade it. See the existing-data guidance below before upgrading.
 
-Check `deploy/docker/release.json` for the platform image state. A `candidate` reference requires the matching local build/load and does not prove DockerHub availability; a published Web base is independent of the platform release. For an existing installation, back up stopped Core data and managed volumes, update Core/Console and compatible Agent/helpers, then update the client. Existing Work image changes still require the owner's explicit Apply.
+Check `deploy/docker/release.json` for the platform image state. A `candidate` reference requires the matching local build/load and does not prove DockerHub availability; a published Web base is independent of the platform release. For an existing installation, back up stopped Core data and managed volumes, update Core and compatible Agent/helpers, then update the client. Existing Work image changes still require the owner's explicit Apply.
 
-In Serve UI **AI models**, add a model with **Model ID**, **API type**, **Base URL** and **API Key**. A display name is optional and defaults to the full Model ID. Model IDs and display names support up to 256 characters, including when editing or reading the generated default name. There is no Provider setup or capability JSON step. Each model owns its connection and Key; identical Model IDs can use different connections.
+In Desktop, open **··· → Settings → Model library** and add a model with **Model ID**, **API type**, **Base URL** and **API Key**. A display name is optional and defaults to the full Model ID. Model IDs and display names support up to 256 characters, including when editing or reading the generated default name. There is no Provider setup or capability JSON step. Each model owns its connection and Key; identical Model IDs can use different connections.
 
 The interfaces are **OpenAI Responses** and **Anthropic Messages**. Responses accepts an API base such as `https://gateway.example.invalid/v1` and appends `/responses`. Messages accepts a service root or a Base URL ending in `/v1`, with or without a trailing slash. Both forms produce one `/v1/messages` path. A gateway path prefix is preserved. Enter a Base URL rather than the full request path. Core requires HTTPS except for loopback HTTP and rejects embedded credentials, query strings and fragments.
 
@@ -28,13 +28,13 @@ The **Model Test** dialog displays the target, sent message, actual assistant re
 
 Test is advisory. A remote 404, authentication, network or protocol failure does not block saving, enabling or selecting structurally valid configuration. Test never saves the draft, changes defaults, starts Work or creates a conversation. A successful Test does not confirm streaming, tools or Thinking capabilities.
 
-Validation identifies known fields. **Back to configuration** focuses the affected input and keeps the draft. The dialog distinguishes not started, failed request, unconfirmed result and received reply. Authentication errors from the model endpoint do not sign out the administrator. Core/Console session expiry does.
+Validation identifies known fields. **Back to configuration** focuses the affected input and keeps the draft. The dialog distinguishes not started, failed request, unconfirmed result and received reply. The test reports model endpoint authentication failures alongside other connection failures.
 
 Closing the dialog keeps the draft; a late response does not reopen it or replace another dialog. **View test result** reopens the existing result without a request. Changing or rereading configuration marks that result stale, including a Test still in flight. **Read current data** and **Configure runtime** are in the page header; **All models** returns from a detail page.
 
 ## Runtime, Work and Thinking
 
-In **Admin → Quick setup**, enter or choose a model and select **Save and continue**. The full **Runtime** page also accepts a saved model without another Key. The target Core release fixes the Agent image: there is no input, selector or advanced override. An explicit save adopts the current release for future Work; reads and startup preserve the saved Runtime and existing Works. Adding a model does not change the default. **Use for future Work** changes the default while preserving other starting settings. Existing Work and Chat overrides remain unchanged. Automatic Service work uses the active Work default rather than the Chat override. The Work default option, response settings and composer show its actual captured Model ID alongside its display name. Renaming or editing the catalog entry does not imply that an existing Work has adopted the new model; explicitly select and Apply a new Work configuration to change that default.
+On the first visit, enter or choose a model and select **Save and continue**. For a configured installation, open **··· → Settings → Runtime**. The full **Runtime** page also accepts a saved model without another Key. The target Core release fixes the Agent image: there is no input, selector or advanced override. An explicit save adopts the current release for future Work; reads and startup preserve the saved Runtime and existing Works. Adding a model does not change the default. **Use for future Work** changes the default while preserving other starting settings. Existing Work and Chat overrides remain unchanged. Automatic Service work uses the active Work default rather than the Chat override. The Work default option, response settings and composer show its actual captured Model ID alongside its display name. Renaming or editing the catalog entry does not imply that an existing Work has adopted the new model; explicitly select and Apply a new Work configuration to change that default.
 
 Known models retain their SDK Thinking levels and protocol mappings. No administrator default Thinking setting is added. Unknown/custom IDs have `thinkingAvailability: "unknown"`, no confirmed levels, and **Normal** mode (`thinkingLevel: null`), meaning no additional Thinking was requested. Normal requests omit unconfirmed reasoning/thinking parameters; this does not claim the endpoint's internal reasoning is disabled. New Sessions with an unknown default can send normally without another setup step.
 
@@ -44,7 +44,7 @@ The new nullable behavior negotiates Chat contract version 3. Existing Work reta
 
 ## Administrator API
 
-Authenticated administrator endpoints are under `/api/v1/admin`:
+The installation owner manages models in Desktop. Core model endpoints are under `/api/v1/admin` and use the Core owner access rules:
 
 - `POST /models`: `{model, api, baseUrl, credential, name?}` creates one complete model atomically.
 - `GET /models` and `GET /models/:id`: flat views with `id`, `name`, `model`, `api`, `baseUrl`, `modelRef`, `enabled`, `credentialAvailable`, `createdAt` and `updatedAt`.
@@ -52,7 +52,7 @@ Authenticated administrator endpoints are under `/api/v1/admin`:
 - `POST /models/:id/enable`, `POST /models/:id/disable`, `DELETE /models/:id`: independent lifecycle with dependency checks.
 - `POST /model-tests`: a complete `{api, baseUrl, model, credential}` draft or `{modelId, api?, baseUrl?, model?, credential?}` using saved values for omitted fields.
 
-Public model DTOs contain no Provider fields, capability JSON or secret material. Ordinary users choose authorized models through Work Chat and cannot use administrator management endpoints. Legacy Provider routes remain compatibility endpoints for existing integrations; the new UI does not use them.
+Public model DTOs contain no Provider fields, capability JSON or secret material. Work Chat offers the models available to that Work. Legacy Provider routes remain compatibility endpoints for existing integrations; the new UI does not use them.
 
 ## Existing data and moving Work
 
