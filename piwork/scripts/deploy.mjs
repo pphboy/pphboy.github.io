@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const protectedNames = new Set(['.git', 'piwork', 'CNAME', '.nojekyll'])
+const protectedNames = new Set(['.git', 'piwork', 'pidone', 'CNAME', '.nojekyll'])
 
 function git(cwd, args, trim = true) {
   const output = execFileSync('git', args, {
@@ -30,8 +30,8 @@ function contains(parent, child) {
 }
 
 function synchronize(scope, source, checkout) {
-  if (scope === 'piwork') {
-    const target = join(checkout, 'piwork')
+  if (scope !== 'blog') {
+    const target = join(checkout, scope)
     rmSync(target, { recursive: true, force: true })
     cpSync(source, target, { recursive: true })
     return
@@ -46,8 +46,8 @@ function synchronize(scope, source, checkout) {
 }
 
 export function deploy({ scope, source, repository, branch = 'gh-pages', checkout, message }) {
-  if (!['piwork', 'blog'].includes(scope) || branch !== 'gh-pages') {
-    throw new Error('Choose piwork or blog scope on the gh-pages branch.')
+  if (!['piwork', 'pidone', 'blog'].includes(scope) || branch !== 'gh-pages') {
+    throw new Error('Choose piwork, pidone, or blog scope on the gh-pages branch.')
   }
   if (!source || !existsSync(join(source, 'index.html')) || !lstatSync(join(source, 'index.html')).isFile()) {
     throw new Error('Build the site first: the source must contain index.html.')
@@ -86,9 +86,9 @@ export function deploy({ scope, source, repository, branch = 'gh-pages', checkou
       git(checkout, ['add', '--all'])
       const changes = git(checkout, ['diff', '--cached', '--name-only', '--no-renames', '-z'], false).split('\0').filter(Boolean)
       for (const path of changes) {
-        const allowed = scope === 'piwork'
-          ? path.startsWith('piwork/')
-          : !protectedNames.has(path.split('/')[0])
+        const allowed = scope === 'blog'
+          ? !protectedNames.has(path.split('/')[0])
+          : path.startsWith(`${scope}/`)
         if (!allowed) throw new Error(`Deployment would change a protected path: ${path}`)
       }
       if (!changes.length) {
@@ -115,7 +115,7 @@ export function deploy({ scope, source, repository, branch = 'gh-pages', checkou
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [scope, source, option, checkout] = process.argv.slice(2)
   if (!scope || !source || (option && option !== '--checkout') || (option && !checkout) || process.argv.length > 6) {
-    console.error('Usage: node deploy.mjs <piwork|blog> <build-dir> [--checkout <gh-pages-dir>]')
+    console.error('Usage: node deploy.mjs <piwork|pidone|blog> <build-dir> [--checkout <gh-pages-dir>]')
     process.exitCode = 1
   } else {
     try {

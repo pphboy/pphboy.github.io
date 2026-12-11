@@ -1,0 +1,116 @@
+/*
+ * PiDone design tokens: Swiss Precision Engineering x Tactile Pixel Craft.
+ * Values mirror the reviewed `pidone-swiss-precision-v1` prototype. Components
+ * should consume the `--pd-*` tokens instead of hard-coding colours or sizes.
+ */
+:root {
+  /* Surfaces and lines */
+  --pd-bg: #f7f8fa;
+  --pd-white: #ffffff;
+  --pd-subtle: #f1f3f6;
+  --pd-line: #e5e7eb;
+  --pd-line-strong: #d6dae0;
+  --pd-inner: #eef0f3;
+
+  /* Ink */
+  --pd-ink: #111827;
+  --pd-secondary: #4b5563;
+  --pd-muted: #667085;
+  --pd-dim: #9ca3af;
+
+  /* Accents */
+  --pd-green: #059669;
+  --pd-green-light: #10b981;
+  --pd-blue: #1d4ed8;
+  --pd-violet: #6d28d9;
+  --pd-amber: #b45309;
+
+  /* Type and rhythm */
+  --pd-mono: 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pd-text: 14px;
+  --pd-small: 12px;
+  --pd-radius: 7px;
+  --pd-frame: 1152px;
+  --pd-frame-gutter: 28px;
+  --pd-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+
+  /* VitePress mapping */
+  --vp-font-family-base: Inter, 'Geist Sans', 'Noto Sans', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+  --vp-font-family-mono: var(--pd-mono);
+
+  --vp-c-brand-1: #111827;
+  --vp-c-brand-2: #374151;
+  --vp-c-brand-3: #4b5563;
+  --vp-c-brand-soft: rgba(17, 24, 39, 0.08);
+
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: var(--pd-bg);
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: var(--pd-bg);
+
+  --vp-c-border: var(--pd-line-strong);
+  --vp-c-divider: var(--pd-line);
+  --vp-c-gutter: var(--pd-line);
+  --vp-c-text-1: var(--pd-ink);
+  --vp-c-text-2: var(--pd-secondary);
+  --vp-c-text-3: var(--pd-muted);
+
+  --vp-button-brand-bg: var(--pd-ink);
+  --vp-button-brand-hover-bg: #353e4e;
+  --vp-button-brand-active-bg: #202837;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-active-text: #ffffff;
+
+  --vp-button-alt-border: var(--pd-line);
+  --vp-button-alt-text: var(--pd-secondary);
+  --vp-button-alt-hover-border: var(--pd-line-strong);
+  --vp-button-alt-hover-text: var(--pd-ink);
+
+  --vp-home-hero-name-color: var(--pd-ink);
+  --vp-nav-height: 64px;
+}
+
+:root:lang(zh-CN) {
+  --vp-font-family-base: Inter, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Source Han Sans CN', system-ui, sans-serif;
+}
+
+::selection {
+  color: var(--pd-ink);
+  background: rgba(5, 150, 105, 0.16);
+}
+
+/*
+ * Default VitePress navigation, aligned with the prototype: a 1152px frame with
+ * hairline side rules on a white bar. The content area stays full width on
+ * small screens so the search and locale controls keep their usual room.
+ */
+.VPNavBar {
+  border-bottom: 1px solid var(--pd-line);
+}
+
+.VPNavBar .container {
+  max-width: var(--pd-frame);
+  padding-inline: var(--pd-frame-gutter);
+  border-inline: 1px solid var(--pd-line);
+}
+
+@media (max-width: 767px) {
+  .VPNavBar .container {
+    max-width: none;
+    padding-inline: 0;
+    border-inline: 0;
+  }
+
+  /* VitePress hides the locale flyout on small screens. Keep it available so
+   * readers can switch languages without editing the URL. */
+  .VPNavBarTranslations {
+    display: block;
+  }
+}
+
+/* Numeric metadata in lifecycle/progress components stays aligned. */
+.pd-mono {
+  font-family: var(--pd-mono);
+  font-variant-numeric: tabular-nums;
+}
