@@ -1,6 +1,6 @@
 # Product source and publication notes
 
-The download links target [PiDone v0.1.0](https://github.com/pphboy/pidone/releases/tag/v0.1.0) at product commit `24d39af67b1639740401d56efcc26dd95d2512dd`. The same release is available through [npm](https://www.npmjs.com/package/@pphboy/pidone/v/0.1.0). The initial product inspection on 2026-12-11 predated public distribution.
+The site recommends launching PiDone with `npx @pphboy/pidone`. The release version shown on the site is [0.1.0 on npm](https://www.npmjs.com/package/@pphboy/pidone/v/0.1.0), built from product commit `24d39af67b1639740401d56efcc26dd95d2512dd`. The initial product inspection on 2026-12-11 predated public distribution.
 
 ## Repository and release evidence
 

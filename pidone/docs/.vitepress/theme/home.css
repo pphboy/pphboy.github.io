@@ -107,6 +107,7 @@
 }
 .ph-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 9px;
   margin: 16px 0 10px;
@@ -302,7 +303,7 @@
   font-size: 12px;
   padding-block: 8px;
 }
-.ph-demo-foot button,.ph-install button {
+.ph-demo-foot button {
   border: 0;
   background: none;
   color: var(--pd-secondary);
