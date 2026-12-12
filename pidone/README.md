@@ -52,7 +52,7 @@ SCREENSHOT_DIR=/tmp/pidone-browser-check \
 pnpm test:browser
 ```
 
-This exercises the homepage simulation, lifecycle stages, navigation, search, real clipboard content, and responsive layouts. It writes screenshots outside the website build. Generated output, VitePress cache, and dependencies are ignored; never commit them.
+This exercises the homepage launch command, the simulation and lifecycle stages on the demo page, navigation, search, clipboard content, and responsive layouts. It writes screenshots outside the website build. Generated output, VitePress cache, and dependencies are ignored; never commit them.
 
 ## Build and deployment
 

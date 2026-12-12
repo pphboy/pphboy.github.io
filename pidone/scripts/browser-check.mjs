@@ -48,7 +48,15 @@ try {
       await shot(suffix)
     }
     await page.goto(new URL(locale, base).href, { waitUntil: 'networkidle' })
-    await noOverflow(name)
+    await noOverflow(`${name} homepage`)
+    const launch = page.locator('.pd-launch')
+    assert(await launch.locator('code').innerText() === 'npx @pphboy/pidone', `${name}: launch command missing`)
+    assert(await page.locator('[data-role=simulation]').count() === 0, `${name}: homepage contains the demo`)
+    await launch.locator('[data-action=copy]').click()
+    assert(await page.evaluate(() => navigator.clipboard.readText()) === 'npx @pphboy/pidone', 'home clipboard mismatch')
+    await shot('home')
+    await page.goto(new URL(`${locale}demo/`, base).href, { waitUntil: 'networkidle' })
+    await noOverflow(`${name} demo`)
     await ready()
     assert(await page.locator('.ph-demo-head img').evaluate(img => img.complete && img.naturalWidth > 0 && new URL(img.src).pathname.endsWith('/logo.png')), `${name}: official logo not loaded`)
     if (width === 1440) {
@@ -107,10 +115,6 @@ try {
       assert(after.trim().length > 20, 'stage artifact empty')
       if (await tab.getAttribute('data-stage') !== 'goal') assert(before !== after, 'stage artifact did not change')
     }
-    const copyCommand = page.locator('.ph-hero [data-action=copy]')
-    assert((await copyCommand.innerText()).includes('npx @pphboy/pidone'), `${name}: npm command missing from homepage primary action`)
-    await copyCommand.click()
-    assert(await page.evaluate(() => navigator.clipboard.readText()) === 'npx @pphboy/pidone', 'home clipboard mismatch')
     await run.click(); await lane('running').waitFor()
     await page.locator('.ph-start a').click(); await page.waitForURL(/guide\/installation/)
     await guideReady(locale); await noOverflow(`${name} docs`); await shot('guide')

@@ -1,4 +1,5 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import release from './release.json'
 
 const description =
   'PiDone is a local-first AI development workbench for reviewed goals and verified engineering delivery.'
@@ -125,6 +126,7 @@ export default defineConfig({
     }
   },
   themeConfig: {
+    siteTitle: `PiDone ${release.tag}`,
     logo: { src: '/logo.png', alt: 'PiDone' },
     search: {
       provider: 'local',
