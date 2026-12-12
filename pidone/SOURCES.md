@@ -1,13 +1,13 @@
 # Product source and publication notes
 
-The site recommends launching PiDone with `npx @pphboy/pidone`. The homepage version corresponds to [GitHub Release v0.2.0](https://github.com/pphboy/pidone/releases/tag/v0.2.0), built from product commit `e227122544031b829005103cd275d859b4287d47`.
+The site recommends launching PiDone with `npx @pphboy/pidone`. The homepage version corresponds to [GitHub Release v0.4.0](https://github.com/pphboy/pidone/releases/tag/v0.4.0), built from product commit `d352e5f6e310e14ff57ee520dfd135950f1d922e`.
 
 ## Repository and release evidence
 
 - The public product repository is [pphboy/pidone](https://github.com/pphboy/pidone).
-- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their respective platforms in [GitHub Actions 48990680072](https://github.com/pphboy/pidone/actions/runs/48990680072).
-- Both runners installed the same npm tarball from empty caches. Its SHA-256 is `3191038f8cc6e9238e2c42c5ea925c56a2add801af4d9fdfbcb5dc0df9bf5e8b`.
-- The [v0.2.0 usage guide](https://github.com/pphboy/pidone/blob/v0.2.0/docs/usage.md) covers session ID copying, project usage shares and the distinction between local content and task ZIP exports.
+- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their respective platforms in [GitHub Actions 49017592977](https://github.com/pphboy/pidone/actions/runs/49017592977).
+- Both runners installed the same npm tarball from empty caches. Its SHA-256 is `cb2dc993c9c535144b32985a28ad8e5501681d1a2dcdc6a2579fedcadd297612`.
+- The [v0.4.0 usage guide](https://github.com/pphboy/pidone/blob/v0.4.0/docs/usage.md) covers session ID copying, project usage shares and the distinction between local content and task ZIP exports.
 - `.github/workflows/native-package.yml` and `docs/validation.md` document the release checks.
 
 ## Verified product facts and source paths
