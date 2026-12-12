@@ -29,17 +29,23 @@ const guide = computed(() => withBase(zh.value ? '/zh/guide/installation.html' :
 
 <template>
 <main class="ph" id="top">
- <div class="ph-launch-strip" role="group" :aria-label="zh ? '安装 PiDone' : 'Install PiDone'">
-  <span class="ph-launch-label">{{ zh ? '安装 PiDone' : 'Install PiDone' }}</span>
-  <div class="ph-launch-command">
-   <span class="ph-launch-prompt" aria-hidden="true">&gt;</span>
-   <code>{{ commands }}</code>
-   <button type="button" data-action="copy" @click="copy"><span aria-live="polite">{{ copyStatus || text.copy }}</span></button>
-  </div>
- </div>
  <svg class="ph-symbol" aria-hidden="true"><symbol id="ph-robot" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1h2v3H7zM4 4h8v1h2v2h1v6h-2v2H3v-2H1V7h1V5h2z"/><path fill="white" d="M4 7h8v5H4z"/><path fill="currentColor" d="M5 8h2v2H5zm4 0h2v2H9zM6 12h4v1H6z"/></symbol></svg>
  <section class="ph-section ph-hero">
-  <div class="ph-intro"><div class="ph-badge"><i class="ph-dot"/> {{ text.badge }}</div><h1>{{ text.title }}<br><span>{{ text.title2 }}</span></h1><p>{{ text.intro }}</p><div class="ph-actions"><a class="ph-button primary" :href="guide">{{ zh ? '开始使用' : 'Get started' }}</a><a class="ph-button" href="#lifecycle">{{ zh ? '了解流程' : 'Explore workflow' }} ↓</a></div><small>{{ release.tag }} · {{ text.platforms }}</small></div>
+  <div class="ph-intro">
+   <div class="ph-badge"><i class="ph-dot"/> {{ text.badge }}</div>
+   <h1>{{ text.title }}<br><span>{{ text.title2 }}</span></h1>
+   <div class="ph-launch-command" role="group" :aria-label="zh ? '安装 PiDone' : 'Install PiDone'">
+    <span class="ph-launch-prompt" aria-hidden="true">&gt;</span>
+    <code>{{ commands }}</code>
+    <button type="button" data-action="copy" @click="copy"><span aria-live="polite">{{ copyStatus || text.copy }}</span></button>
+   </div>
+   <p>{{ text.intro }}</p>
+   <div class="ph-actions">
+    <a class="ph-button" :href="guide">{{ zh ? '开始使用' : 'Get started' }}</a>
+    <a class="ph-button" href="#lifecycle">{{ zh ? '了解流程' : 'Explore workflow' }} ↓</a>
+   </div>
+   <small>{{ release.tag }} · {{ text.platforms }}</small>
+  </div>
   <div class="ph-demo" data-role="simulation">
    <div class="ph-demo-head"><div><img :src="withBase('/logo.png')" alt=""><strong>{{ text.board }}</strong><small>{{ text.simulation }}</small></div><button class="ph-button" type="button" data-action="run" :disabled="active" @click="run">▶ {{ active ? text.running : step === 7 ? text.again : text.run }}</button></div>
    <div class="ph-toolbar"><code>{{ zh ? '1 个任务' : '1 task' }} · {{ state === 1 ? 1 : 0 }} {{ zh ? '进行中' : 'running' }} · {{ state === 2 ? 1 : 0 }} {{ zh ? '已完成' : 'completed' }}</code><div class="ph-avatars"><span v-for="(role,i) in ['Main','TaskLead','Worker']" :key="role" class="ph-avatar" :class="'c'+i" :title="role"><svg><use href="#ph-robot"/></svg></span></div></div>

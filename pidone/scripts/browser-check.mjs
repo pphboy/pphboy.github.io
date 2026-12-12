@@ -107,9 +107,9 @@ try {
       assert(after.trim().length > 20, 'stage artifact empty')
       if (await tab.getAttribute('data-stage') !== 'goal') assert(before !== after, 'stage artifact did not change')
     }
-    const launchStrip = page.locator('main.ph > .ph-launch-strip:first-child')
-    assert(await launchStrip.locator('code').innerText() === 'npx @pphboy/pidone', `${name}: install command missing below navigation`)
-    await launchStrip.locator('[data-action=copy]').click()
+    const launchCommand = page.locator('.ph-intro > h1 + .ph-launch-command')
+    assert(await launchCommand.locator('code').innerText() === 'npx @pphboy/pidone', `${name}: install command missing below the hero headline`)
+    await launchCommand.locator('[data-action=copy]').click()
     assert(await page.evaluate(() => navigator.clipboard.readText()) === 'npx @pphboy/pidone', 'home clipboard mismatch')
     await run.click(); await lane('running').waitFor()
     await page.locator('.ph-start a').click(); await page.waitForURL(/guide\/installation/)

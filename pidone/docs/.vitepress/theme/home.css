@@ -53,44 +53,39 @@
   width: 0;
   height: 0;
 }
-.ph-launch-strip {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 12px;
-  border-bottom: 1px solid var(--pd-line);
-  background: var(--pd-bg);
-}
-.ph-launch-label {
-  color: var(--pd-secondary);
-  font-size: 12px;
-  white-space: nowrap;
-}
 .ph-launch-command {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-inline-start: 10px;
-  border-radius: 5px;
-  background: var(--pd-ink);
-  color: #f1f5f9;
+  gap: 10px;
+  width: fit-content;
+  margin: 7px auto 9px;
+  padding-inline-start: 14px;
+  border: 1px solid #253348;
+  border-radius: 7px;
+  background: #101821;
+  color: #eff4f9;
   white-space: nowrap;
+}
+.ph-launch-command code {
+  font-size: 14px;
+  user-select: all;
 }
 .ph-launch-prompt {
   color: #86dfb1;
-  font-family: ui-monospace, monospace;
+  font: 600 14px ui-monospace, monospace;
   user-select: none;
 }
 .ph-launch-command button {
-  min-height: 36px;
-  padding-inline: 10px;
+  min-height: 44px;
+  min-width: 56px;
+  padding-inline: 12px;
   border-inline-start: 1px solid #374151;
   color: #dbe4f0;
   font-size: 12px;
 }
-@media (max-width: 380px) {
-  .ph-launch-label { display: none; }
+.ph-launch-command button:hover {
+  background: #1d2a38;
+  color: white;
 }
 .ph-section {
   padding: 48px 36px;
