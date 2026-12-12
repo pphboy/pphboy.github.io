@@ -1,1 +1,0 @@
-const o="v0.1.0",e="https://github.com/pphboy/pidone/releases/tag/v0.1.0",t="https://github.com/pphboy/pidone/releases/download/v0.1.0/pidone-0.1.0-win32-x64.zip",n="https://github.com/pphboy/pidone/releases/download/v0.1.0/pidone-0.1.0-linux-x64.tar.gz",p={tag:o,page:e,windows:t,linux:n};export{p as r};
