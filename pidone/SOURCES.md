@@ -1,12 +1,13 @@
 # Product source and publication notes
 
-The site recommends launching PiDone with `npx @pphboy/pidone`. The release version shown on the site is [0.1.0 on npm](https://www.npmjs.com/package/@pphboy/pidone/v/0.1.0), built from product commit `24d39af67b1639740401d56efcc26dd95d2512dd`. The initial product inspection on 2026-12-11 predated public distribution.
+The site recommends launching PiDone with `npx @pphboy/pidone`. The homepage version corresponds to [GitHub Release v0.2.0](https://github.com/pphboy/pidone/releases/tag/v0.2.0), built from product commit `e227122544031b829005103cd275d859b4287d47`.
 
 ## Repository and release evidence
 
 - The public product repository is [pphboy/pidone](https://github.com/pphboy/pidone).
-- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their corresponding platforms in [GitHub Actions 48913867344](https://github.com/pphboy/pidone/actions/runs/48913867344).
-- The npm tarball checksum matches the same workflow’s verified artifact. An install from an empty npm cache starts the workbench with its static assets.
+- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their respective platforms in [GitHub Actions 48990680072](https://github.com/pphboy/pidone/actions/runs/48990680072).
+- Both runners installed the same npm tarball from empty caches. Its SHA-256 is `3191038f8cc6e9238e2c42c5ea925c56a2add801af4d9fdfbcb5dc0df9bf5e8b`.
+- The [v0.2.0 usage guide](https://github.com/pphboy/pidone/blob/v0.2.0/docs/usage.md) covers session ID copying, project usage shares and the distinction between local content and task ZIP exports.
 - `.github/workflows/native-package.yml` and `docs/validation.md` document the release checks.
 
 ## Verified product facts and source paths
@@ -26,7 +27,7 @@ All paths below are relative to the product checkout unless noted. Use the curre
 | Storage | `docs/usage.md` data and configuration: `~/.pidone/projects.sqlite`, `model-settings.sqlite`, `memory.sqlite`, `agent-resources/skills/`, projects under `~/.pidone/projects/<ProjectID>/` (tasks/sessions/SDK context/attachments/prototypes/evidence/project memory/config), service logs `~/.pidone/logs/`; target repo `.pidone/worktrees/<TaskID>`. Browser draft/layout/preferences separate. Task status/events SQLite; requirements/checklist OpenSpec; original context Pi SDK session manager. |
 | Limits | `README.md`, `docs/usage.md`, `docs/harness.md`: Git Worktree/project separation is not an OS sandbox; agents have native file and command capabilities and model requests use the configured provider. Closing browser tab does not stop Runtime. Explicit project stop affects only that project; normal server shutdown stops managed previews, preserves files/reports; interrupted tasks not automatically resumed on restart. Attachments PNG/JPEG/WebP & UTF-8 text/code, max 5 per message, image ≤5 MiB, text ≤1 MiB, total ≤10 MiB; vision capability required for images, no PDF/Office/archive support. |
 
-For further product facts, refer to `openspec/specs/{agent-harness,agent-memory,bundled-git-runtime,model-configuration,openspec-delivery,project-management,project-model-usage,project-skills,task-execution-monitor,task-runtime,task-workbench}/spec.md` and the current usage guide. Actual UI screenshots must come from isolated controlled examples with synthetic records; do not quote private local settings, logs, project identities or credentials.
+For further product facts, refer to `openspec/specs/{agent-harness,agent-memory,git-execution,model-configuration,npm-distribution,openspec-delivery,project-management,project-model-usage,project-skills,task-execution-monitor,task-runtime,task-workbench}/spec.md` and the current usage guide. Actual UI screenshots must come from isolated controlled examples with synthetic records; do not quote private local settings, logs, project identities or credentials.
 
 ## Screenshot source update
 

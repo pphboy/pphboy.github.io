@@ -23,9 +23,15 @@ Chat accepts up to five PNG, JPEG, WebP or UTF-8 text/code attachments per messa
 
 PiDone uses system Git and its user and repository configuration, hooks and credential helpers. Worktree isolation is not a security sandbox. A provider connection sends requests to its configured service. Closing a tab does not stop execution; server restart does not automatically resume interrupted Tasks.
 
+## Export task records
+
+Local Chat, execution logs and prototypes can include sensitive text supplied by users, agents or tools. PiDone protects authentication details in model errors.
+
+For evaluation, use **Settings → Diagnostics → Task execution records**. The ZIP masks matches for model keys saved when the export starts. It lists skipped materials in `missing-files.txt`. Review the archive before sharing it, especially for old keys and text visible in screenshots.
+
 ## Source documents
 
 - [README](https://github.com/pphboy/pidone/blob/main/README.md) and [usage](https://github.com/pphboy/pidone/blob/main/docs/usage.md)
-- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md), [packaging and verification](https://github.com/pphboy/pidone/blob/v0.1.0/docs/validation.md), and [validation](https://github.com/pphboy/pidone/blob/main/docs/validation.md)
+- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md) and [packaging and verification](https://github.com/pphboy/pidone/blob/v0.2.0/docs/validation.md)
 
-See [Installation](../guide/installation) to download and start PiDone.
+See [Installation](../guide/installation) to start PiDone with `npx`.

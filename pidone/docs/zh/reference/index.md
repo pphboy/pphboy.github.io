@@ -23,9 +23,15 @@ Task 状态和公开事件保存在 SQLite；需求和清单属于 OpenSpec 工�
 
 PiDone 使用系统 Git，并读取适用的用户和仓库配置、hooks 与凭据助手。Worktree 隔离不是安全沙箱。模型连接会向所配置的服务发送请求。关闭标签页不会停止执行；重启服务不会自动恢复中断 Task。
 
+## 导出任务执行记录
+
+本地 Chat、执行日志和原型可能保留用户、Agent 或工具写入的敏感文字。PiDone 会保护模型报错中的认证信息。
+
+需要评估任务时，打开「设置 → 诊断 → 任务执行记录」导出 ZIP。导出副本会遮盖与导出开始时已保存的模型 Key 匹配的文字，跳过的材料列在 `missing-files.txt` 中。分享前请检查压缩包，尤其留意旧 Key 和截图中的可见文字。
+
 ## 源码文档
 
 - [README](https://github.com/pphboy/pidone/blob/main/README.md) 和[使用指南](https://github.com/pphboy/pidone/blob/main/docs/usage.md)
-- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md)、[打包与验收](https://github.com/pphboy/pidone/blob/v0.1.0/docs/validation.md)
+- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md)、[打包与验收](https://github.com/pphboy/pidone/blob/v0.2.0/docs/validation.md)
 
-从[安装](../guide/installation)下载并启动 PiDone。
+按[安装指南](../guide/installation)使用 `npx` 启动 PiDone。
