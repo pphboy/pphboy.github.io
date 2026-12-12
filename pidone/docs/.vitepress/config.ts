@@ -2,7 +2,7 @@ import { defineConfig, type DefaultTheme } from 'vitepress'
 
 const description =
   'PiDone is a local-first AI development workbench for reviewed goals and verified engineering delivery.'
-const repository = 'https://github.com/pphboy/pi-done'
+const repository = 'https://github.com/pphboy/pidone'
 
 type Page = { text: string; link: string }
 

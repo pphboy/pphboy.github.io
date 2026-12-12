@@ -1,13 +1,13 @@
 # Product source and publication notes
 
-This site describes PiDone as inspected on 2026-12-11, not a claimed public release. The product checkout was clean at commit `68375f77fe9cff3420f64adfb9822bcb4ba0e654` (main); product `package.json` is private, version `0.1.0`. The website build is separate from the product. No product code was modified.
+The download links target [PiDone v0.1.0](https://github.com/pphboy/pidone/releases/tag/v0.1.0) at product commit `24d39af67b1639740401d56efcc26dd95d2512dd`. The same release is available through [npm](https://www.npmjs.com/package/@pphboy/pidone/v/0.1.0). The initial product inspection on 2026-12-11 predated public distribution.
 
 ## Repository and release evidence
 
-- `git remote -v` in the product checkout identifies `git@github.com:pphboy/pi-done.git`. The corresponding web address is `https://github.com/pphboy/pi-done`.
-- `git tag --list` returned no local tags.
-- Unauthenticated HTTP GETs to `https://api.github.com/repos/pphboy/pi-done`, its `/releases` and `/tags` all returned 404. The repository web page request timed out after eight seconds. This does **not** establish whether the repository is private, absent, or available to an authenticated user. Public accessibility and public distribution assets are unverified. Do not present an available download, public release number, or unrestricted clone command. Link the recorded repository location conditionally (access required; public access not verified). The same caveat applies to upstream documentation at that location.
-- `.github/workflows/bundled-git.yml` and `docs/git-distribution.md` document native packaging. A build command or CI artifact is not evidence of a public GitHub release. Only offer package instructions for a platform-matched package obtained from an authorized source.
+- The public product repository is [pphboy/pidone](https://github.com/pphboy/pidone).
+- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their corresponding platforms in [GitHub Actions 48913867344](https://github.com/pphboy/pidone/actions/runs/48913867344).
+- The npm tarball checksum matches the same workflow’s verified artifact. An install from an empty npm cache starts the workbench with its static assets.
+- `.github/workflows/native-package.yml` and `docs/validation.md` document the release checks.
 
 ## Verified product facts and source paths
 
@@ -16,8 +16,8 @@ All paths below are relative to the product checkout unless noted. Use the curre
 | Subject | Evidence and accurate wording |
 | --- | --- |
 | Brand | `src/web/assets/pidone-logo.png` is the official application asset. Website `docs/public/logo.png` has the same SHA-256 `8997acf229de76ec64772f2c7dfd4409595d79fad7e9843f2a769c4b028d50d8`. `docs/assets/pidone-logo.jpg` is the README image. |
-| Source setup | `README.md`, `package.json`, `docs/git-distribution.md`: Node.js 24, pnpm 10 (pinned 10.29.2), Windows/Linux x64. Python 3 required on build hosts (python.exe on Windows) for native Git extraction. Linux glibc baseline Ubuntu 22.04 x64; Windows Server 2022 / Windows 11 x64. Project-specific tools still required. At an authorized PiDone checkout run `pnpm install` (or `pnpm install --frozen-lockfile`), `pnpm build`, `pnpm start`. Build includes preparing and verifying bundled Git. OpenSpec CLI 2.0.0 and Pi SDK 1.0.2 in manifest. |
-| Package and endpoint | `README.md`, `src/server/cli.ts`, distribution guide: unpack compatible native package preserving Linux permissions/symlinks, run `node dist/server/cli.js serve` in `pidone/`; `http://127.0.0.1:4310` by default, optional `--port <port>`. Local Host and browser-origin validation. No global Git/OpenSpec install needed by packaged workflow; ensure project-specific dependencies and noninteractive Git credentials where needed. |
+| Source setup | `README.md`, `package.json`, `docs/validation.md` list Node.js 24, pnpm 10.29.2 for source builds, system Git 2.43.0 or later, and Windows/Linux x64. Packaging checks use Ubuntu 22.04 and Windows Server 2022. OpenSpec CLI 2.0.0 and Pi SDK 1.0.2 are pinned. |
+| Package and endpoint | `README.md`, `src/server/cli.ts`, distribution guide: unpack compatible native package preserving Linux permissions/symlinks, run `node dist/server/cli.js serve` in `pidone/`; `http://127.0.0.1:4310` by default, optional `--port <port>`. Local Host and browser-origin validation. The archive includes OpenSpec CLI. Host Git, project-specific tools, and any noninteractive Git credentials are provided by the user. |
 | Project and models | `docs/usage.md` (project control panel, model settings): one local service manages Git repository roots, each with per-project Runtime. Initial commit and `openspec/config.yaml` required for Task creation (not necessarily registration). Settings → Models: Anthropic or OpenAI compatible API, HTTP(S) address, API key, model ID; first connection default, three role overrides optional. Connection test makes one short request, does not validate all capabilities. Key stays on server, API read does not return saved plaintext. Provider calls use configured network service. Supported explicit Pi settings may work before enabling global models. |
 | Review and execution | `README.md`, `docs/usage.md` (task execution), `docs/harness.md`, `openspec/specs/openspec-delivery/spec.md`: Main explores and proposes scope, user approves scope to draft OpenSpec, then reviews proposal and confirms create/execute. Task gets reviewed artifacts and own Git worktree before card publication; first Worker starts In progress. TaskLead coordinates up to three concurrent Workers per Task, shared worktree, dependency/write-range coordination. TODO comes from actual OpenSpec tracking, not UI checkboxes. Main can perform explicit runtime start/stop/restart without new Task; new code changes require review. |
 | Evidence and delivery | `openspec/specs/openspec-delivery/spec.md`, `docs/harness.md`, `docs/validation.md`: apply real project-appropriate checks; failure stays visible until fixed/retested; bind evidence to actual goal/version. Spec sync/archive, local integration, post-integration checks, actual preview and browser checks are formal delivery requirements. Unrelated local changes preserved or integration blocked; link returned to originating Main. Do not equate illustrative website progress, model self-report or fixture output to real proof. |
@@ -34,4 +34,4 @@ During website implementation, the product advanced to clean commit `13ef25cbb40
 
 ## Maintenance and status
 
-Re-check the current product commit, README, manifest, usage and formal specs before changing setup or feature claims. Re-check public availability independently before offering downloads. This site's simulation is a demonstration, not a real execution or model call. No remote publication was authorized by this website task.
+Re-check the current product commit, README, manifest, usage and formal specs before changing setup or feature claims. Re-check public availability independently before offering downloads. This site's simulation is a demonstration, not a real execution or model call.

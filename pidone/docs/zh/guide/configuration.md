@@ -14,4 +14,4 @@
 
 项目登记、模型、Global 记忆和 Skills 位于 `~/.pidone/`；项目数据位于 `~/.pidone/projects/<ProjectID>/`，Task worktree 位于目标仓库的 `.pidone/worktrees/<TaskID>`。浏览器草稿和偏好独立保存。具体路径见[技术参考](../reference/)。
 
-Worktree 和项目 Runtime **不是操作系统沙箱**：Agent 可以使用原生文件和命令。使用前请审阅权限、模型服务端点与材料。正常停服会停止受管理的预览，但保留文件与报告；服务重启后中断 Task 不会自动续跑。详见[上游使用指南](https://github.com/pphboy/pi-done/blob/main/docs/usage.md)（需要权限，公开可访问性未验证）。
+Worktree 和项目 Runtime **不是操作系统沙箱**：Agent 可以使用原生文件和命令。使用前请审阅权限、模型服务端点与材料。正常停服会停止受管理的预览，但保留文件与报告；服务重启后中断 Task 不会自动续跑。详见[上游使用指南](https://github.com/pphboy/pidone/blob/main/docs/usage.md)。

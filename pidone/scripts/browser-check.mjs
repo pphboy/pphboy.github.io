@@ -108,7 +108,7 @@ try {
       if (await tab.getAttribute('data-stage') !== 'goal') assert(before !== after, 'stage artifact did not change')
     }
     await page.locator('[data-action=copy]').click()
-    assert(await page.evaluate(() => navigator.clipboard.readText()) === 'pnpm install --frozen-lockfile\npnpm build\npnpm start', 'home clipboard mismatch')
+    assert(await page.evaluate(() => navigator.clipboard.readText()) === 'npx @pphboy/pidone', 'home clipboard mismatch')
     await run.click(); await lane('running').waitFor()
     await page.locator('.ph-start a').click(); await page.waitForURL(/guide\/installation/)
     await guideReady(locale); await noOverflow(`${name} docs`); await shot('guide')

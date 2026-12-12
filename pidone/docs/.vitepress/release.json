@@ -1,0 +1,6 @@
+{
+  "tag": "v0.1.0",
+  "page": "https://github.com/pphboy/pidone/releases/tag/v0.1.0",
+  "windows": "https://github.com/pphboy/pidone/releases/download/v0.1.0/pidone-0.1.0-win32-x64.zip",
+  "linux": "https://github.com/pphboy/pidone/releases/download/v0.1.0/pidone-0.1.0-linux-x64.tar.gz"
+}

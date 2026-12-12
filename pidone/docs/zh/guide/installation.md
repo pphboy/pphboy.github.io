@@ -1,14 +1,36 @@
+<script setup>
+import ReleaseDownloads from '../../.vitepress/theme/ReleaseDownloads.vue'
+</script>
+
 # 安装
 
-PiDone 在 Windows x64 或 Linux x64 本机运行，需要 Node.js 24。Linux 包以 Ubuntu 22.04 glibc 为基线；Windows 目标为 Windows 11 或 Server 2022。目标项目可能还需要其他工具。
+PiDone 在 Windows x64 和 Linux x64 本机运行。请安装 Node.js 24，并确保 PATH 中有 Git 2.43.0 或更新版本。Windows 使用 Git for Windows。
 
-## 获取 PiDone
+## 下载
 
-已记录的[产品仓库](https://github.com/pphboy/pi-done)及其文档需要相应访问权限；公开访问和下载发行包均未验证。请使用已获授权的源码检出，或从授权渠道获取与平台匹配的包，不要假定存在公开下载。
+<ReleaseDownloads />
 
-## 从已授权源码构建
+解压对应平台的归档。Linux 使用 `tar -xzf` 保留权限和符号链接。在解压后的 `pidone/` 目录运行以下命令。
 
-在构建机安装 pnpm 10（产品锁定 10.29.2）和 Python 3（Windows 使用 `python.exe`）。在 **PiDone 产品仓库**运行：
+```sh
+node dist/server/cli.js serve
+```
+
+发行归档包含已构建的应用、生产依赖和锁定版本的 OpenSpec CLI。Git 配置和项目专用工具由宿主环境提供。
+
+## 使用 npm 启动
+
+准备好 Node.js 和 Git 后即可启动。
+
+```sh
+npx @pphboy/pidone
+```
+
+以上两种方式启动后均可打开 [http://127.0.0.1:4310](http://127.0.0.1:4310)。如需改用其他本机端口，可指定 `serve --port <port>`。接着阅读[快速上手](./quick-start)。
+
+## 从源码运行
+
+使用 pnpm 10.29.2，在[产品仓库](https://github.com/pphboy/pidone)根目录运行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -16,17 +38,4 @@ pnpm build
 pnpm start
 ```
 
-构建会准备并校验内置 Git。这些是产品的依赖和命令，与本官网的 VitePress 构建相互独立。
-
-## 启动已授权的包
-
-解压对应平台的包；Linux 须保留权限和符号链接。在其中的 `pidone/` 目录运行：
-
-```sh
-node dist/server/cli.js serve
-# 可选：node dist/server/cli.js serve --port 4311
-```
-
-运行仍需 Node 24。Git 和 OpenSpec CLI 已随包提供，但项目自己的依赖和非交互式 Git 凭据仍可能需要准备。在同一台机器打开 [http://127.0.0.1:4310](http://127.0.0.1:4310)。服务监听 loopback，并校验本机 Host 和浏览器来源。
-
-继续阅读[快速上手](./quick-start)。平台细节见[上游发行说明](https://github.com/pphboy/pi-done/blob/main/docs/git-distribution.md)（需要权限，公开可访问性未验证）。
+平台打包及验证方法见[产品验证指南](https://github.com/pphboy/pidone/blob/v0.1.0/docs/validation.md)。

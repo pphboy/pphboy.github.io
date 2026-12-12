@@ -1,6 +1,6 @@
 # Technical reference
 
-This reference reflects the inspected product source, not a public release guarantee. Upstream links point to the recorded repository and require appropriate access; public availability is unverified.
+This reference describes PiDone’s runtime, storage and input limits.
 
 ## Runtime and storage
 
@@ -21,11 +21,11 @@ Task status and public events use SQLite; requirements and checklists belong to 
 
 Chat accepts up to five PNG, JPEG, WebP or UTF-8 text/code attachments per message: images up to 5 MiB each, text up to 1 MiB each, 10 MiB total. Images require a vision-capable model; PDF, Office and archives are not supported. Unsent files remain only in the current page.
 
-Bundled Git still reads applicable user and repository configuration, hooks and credential helpers. Worktree isolation is not a security sandbox. A provider connection sends requests to its configured service. Closing a tab does not stop execution; server restart does not automatically resume interrupted Tasks.
+PiDone uses system Git and its user and repository configuration, hooks and credential helpers. Worktree isolation is not a security sandbox. A provider connection sends requests to its configured service. Closing a tab does not stop execution; server restart does not automatically resume interrupted Tasks.
 
 ## Source documents
 
-- [README](https://github.com/pphboy/pi-done/blob/main/README.md) and [usage](https://github.com/pphboy/pi-done/blob/main/docs/usage.md)
-- [Harness](https://github.com/pphboy/pi-done/blob/main/docs/harness.md), [distribution](https://github.com/pphboy/pi-done/blob/main/docs/git-distribution.md), and [validation](https://github.com/pphboy/pi-done/blob/main/docs/validation.md)
+- [README](https://github.com/pphboy/pidone/blob/main/README.md) and [usage](https://github.com/pphboy/pidone/blob/main/docs/usage.md)
+- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md), [packaging and verification](https://github.com/pphboy/pidone/blob/v0.1.0/docs/validation.md), and [validation](https://github.com/pphboy/pidone/blob/main/docs/validation.md)
 
-All source links require appropriate access; neither public access nor downloadable assets are verified. Check current upstream instructions before updating this reference. Start at [Installation](../guide/installation).
+See [Installation](../guide/installation) to download and start PiDone.

@@ -1,14 +1,36 @@
+<script setup>
+import ReleaseDownloads from '../.vitepress/theme/ReleaseDownloads.vue'
+</script>
+
 # Installation
 
-PiDone runs locally on Windows x64 or Linux x64 with Node.js 24. The Linux package targets an Ubuntu 22.04 glibc baseline; Windows targets Windows 11 or Server 2022. Your project may need additional tools.
+PiDone runs locally on Windows x64 and Linux x64. Install Node.js 24 and put Git 2.43.0 or later on your PATH. On Windows, use Git for Windows.
 
-## Obtain PiDone
+## Download
 
-The recorded [product repository](https://github.com/pphboy/pi-done) and its documentation require appropriate access; public accessibility and downloadable releases have not been verified. Use an authorized source checkout or a platform-matched package obtained through an authorized channel. Do not assume a public download exists.
+<ReleaseDownloads />
 
-## Build from an authorized checkout
+Extract the archive for your platform. On Linux, use `tar -xzf` to preserve permissions and symbolic links. Run the following from the extracted `pidone/` directory.
 
-Install pnpm 10 (the product pins 10.29.2) and Python 3 on the build machine (`python.exe` on Windows). In the **PiDone product repository**, run:
+```sh
+node dist/server/cli.js serve
+```
+
+The archive includes the built application, production dependencies, and a pinned OpenSpec CLI. Your Git configuration and project-specific tools come from the host environment.
+
+## Run with npm
+
+Use the same Node.js and Git prerequisites.
+
+```sh
+npx @pphboy/pidone
+```
+
+Open [http://127.0.0.1:4310](http://127.0.0.1:4310) after either launch method. Use `serve --port <port>` to choose another local port. Continue with [Quick start](./quick-start).
+
+## Build from source
+
+Use pnpm 10.29.2 from the [product repository](https://github.com/pphboy/pidone).
 
 ```sh
 pnpm install --frozen-lockfile
@@ -16,17 +38,4 @@ pnpm build
 pnpm start
 ```
 
-The build prepares and verifies bundled Git. These are product dependencies and commands, separate from this website's VitePress build.
-
-## Start an authorized package
-
-Extract the package for your platform, preserving Linux permissions and symlinks. In its `pidone/` directory run:
-
-```sh
-node dist/server/cli.js serve
-# Optional: node dist/server/cli.js serve --port 4311
-```
-
-Node 24 is still required. Git and OpenSpec CLI are bundled; project-specific dependencies and noninteractive Git credentials may still be needed. Open [http://127.0.0.1:4310](http://127.0.0.1:4310) on the same machine. The service listens on loopback and validates local Host and browser origin.
-
-Continue with [Quick start](./quick-start). For platform details see the [upstream distribution guide](https://github.com/pphboy/pi-done/blob/main/docs/git-distribution.md) (access required; public availability unverified).
+See the [product validation guide](https://github.com/pphboy/pidone/blob/v0.1.0/docs/validation.md) for platform packaging and verification.

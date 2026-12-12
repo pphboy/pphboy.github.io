@@ -2,10 +2,9 @@
 
 English and Simplified Chinese product site for PiDone. The target location is
 https://pphboy.github.io/pidone/ (English) and https://pphboy.github.io/pidone/zh/
-(Simplified Chinese). This repository change does not push to `main` or publish the
-site; the URLs become live only after an authorized Pages deployment.
+(Simplified Chinese).
 
-The recorded [PiDone product repository](https://github.com/pphboy/pi-done) is separate; access requires appropriate permission and public availability is unverified.
+The [PiDone product repository](https://github.com/pphboy/pidone) hosts the application and its GitHub releases.
 See [SOURCES.md](SOURCES.md) for the inspected revisions, documentation, and release checks. Do not add download links or release claims without verifying them first.
 
 ## Development
