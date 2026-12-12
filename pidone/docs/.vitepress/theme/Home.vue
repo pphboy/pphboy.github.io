@@ -34,16 +34,24 @@ const guide = computed(() => withBase(zh.value ? '/zh/guide/installation.html' :
   <div class="ph-intro">
    <div class="ph-badge"><i class="ph-dot"/> {{ text.badge }}</div>
    <h1>{{ text.title }}<br><span>{{ text.title2 }}</span></h1>
-   <div class="ph-launch-command" role="group" :aria-label="zh ? '安装 PiDone' : 'Install PiDone'">
-    <span class="ph-launch-prompt" aria-hidden="true">&gt;</span>
-    <code>{{ commands }}</code>
-    <button type="button" data-action="copy" @click="copy"><span aria-live="polite">{{ copyStatus || text.copy }}</span></button>
-   </div>
    <p>{{ text.intro }}</p>
    <div class="ph-actions">
-    <a class="ph-button" :href="guide">{{ zh ? '开始使用' : 'Get started' }}</a>
-    <a class="ph-button" href="#lifecycle">{{ zh ? '了解流程' : 'Explore workflow' }} ↓</a>
+    <a class="ph-button primary" :href="guide">{{ zh ? '开始使用' : 'Get started' }}</a>
+    <div class="ph-launch-command" role="group" :aria-label="zh ? '安装 PiDone' : 'Install PiDone'">
+     <span class="ph-launch-prompt" aria-hidden="true">&gt;</span>
+     <code>{{ commands }}</code>
+     <button type="button" data-action="copy" :data-copied="copyStatus === text.copied" :aria-label="text.copy" :title="text.copy" @click="copy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+       <path v-if="copyStatus === text.copied" d="m5 12 4 4L19 6"/>
+       <template v-else>
+        <rect x="8" y="3" width="8" height="4" rx="1"/>
+        <path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+       </template>
+      </svg>
+     </button>
+    </div>
    </div>
+   <span class="ph-copy-status" :class="{ 'ph-copy-error': copyStatus === text.failed }" role="status">{{ copyStatus }}</span>
    <small>{{ release.tag }} · {{ text.platforms }}</small>
   </div>
   <div class="ph-demo" data-role="simulation">

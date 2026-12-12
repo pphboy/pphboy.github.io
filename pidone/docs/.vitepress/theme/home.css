@@ -54,38 +54,57 @@
   height: 0;
 }
 .ph-launch-command {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  width: fit-content;
-  margin: 7px auto 9px;
-  padding-inline-start: 14px;
-  border: 1px solid #253348;
+  gap: 8px;
+  padding-inline-start: 12px;
+  border: 1px solid var(--pd-line);
   border-radius: 7px;
-  background: #101821;
-  color: #eff4f9;
+  background: #f6f8fa;
+  color: var(--pd-ink);
   white-space: nowrap;
 }
 .ph-launch-command code {
-  font-size: 14px;
+  font-size: 13px;
   user-select: all;
 }
 .ph-launch-prompt {
-  color: #86dfb1;
-  font: 600 14px ui-monospace, monospace;
+  color: var(--pd-muted);
+  font: 600 13px ui-monospace, monospace;
   user-select: none;
 }
 .ph-launch-command button {
-  min-height: 44px;
-  min-width: 56px;
-  padding-inline: 12px;
-  border-inline-start: 1px solid #374151;
-  color: #dbe4f0;
-  font-size: 12px;
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 42px;
+  min-inline-size: 42px;
+  border-radius: 6px;
+  color: var(--pd-secondary);
 }
 .ph-launch-command button:hover {
-  background: #1d2a38;
-  color: white;
+  background: var(--pd-line);
+  color: var(--pd-ink);
+}
+.ph-launch-command button[data-copied="true"] {
+  color: var(--pd-green);
+}
+.ph-launch-command svg {
+  width: 16px;
+  height: 16px;
+}
+.ph-copy-status:not(.ph-copy-error) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ph-copy-error {
+  display: block;
+  margin-block-end: 6px;
+  color: var(--pd-secondary);
+  font-size: 12px;
 }
 .ph-section {
   padding: 48px 36px;
@@ -145,6 +164,9 @@
   justify-content: center;
   gap: 9px;
   margin: 16px 0 10px;
+}
+.ph-actions > .ph-button {
+  min-height: 44px;
 }
 .ph-button {
   display: inline-flex;
