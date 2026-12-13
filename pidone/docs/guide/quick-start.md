@@ -6,7 +6,7 @@ Start PiDone as described in [Installation](./installation). In the project pane
 
 ## 2. Connect a model
 
-Open **Settings → Models** and add an Anthropic or OpenAI-compatible connection with its HTTP(S) API address, API key and model ID. The first connection becomes the default for Main, TaskLead and Worker; you can override each role. Test connection sends one short request and does not prove tool, image or thinking capabilities. Provider requests use the configured network service. See [Configuration](./configuration).
+Open **Global settings → Models** and add an Anthropic or OpenAI-compatible connection with its HTTP(S) API address, API key and model ID. The first connection becomes the default for Main, TaskLead and Worker; you can override each role. Test connection sends one short request and does not prove tool, image or thinking capabilities. Provider requests use the configured network service. See [Configuration](./configuration).
 
 ## 3. Review before execution
 

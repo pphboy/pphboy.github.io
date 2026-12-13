@@ -27,11 +27,11 @@ PiDone uses system Git and its user and repository configuration, hooks and cred
 
 Local Chat, execution logs and prototypes can include sensitive text supplied by users, agents or tools. PiDone protects authentication details in model errors.
 
-For evaluation, use **Settings → Diagnostics → Task execution records**. The ZIP masks matches for model keys saved when the export starts. It lists skipped materials in `missing-files.txt`. Review the archive before sharing it, especially for old keys and text visible in screenshots.
+For evaluation, use **Project settings → Task execution records**. The ZIP masks matches for model keys saved when the export starts. It lists skipped materials in `missing-files.txt`. Review the archive before sharing it, especially for old keys and text visible in screenshots.
 
 ## Source documents
 
 - [README](https://github.com/pphboy/pidone/blob/main/README.md) and [usage](https://github.com/pphboy/pidone/blob/main/docs/usage.md)
-- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md) and [packaging and verification](https://github.com/pphboy/pidone/blob/v0.4.0/docs/validation.md)
+- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md) and [packaging and verification](https://github.com/pphboy/pidone/blob/v0.5.0/docs/validation.md)
 
 See [Installation](../guide/installation) to start PiDone with `npx`.

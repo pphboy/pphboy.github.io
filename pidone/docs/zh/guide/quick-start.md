@@ -6,7 +6,7 @@
 
 ## 2. 连接模型
 
-打开 **设置 → 模型**，添加 Anthropic 或 OpenAI 兼容连接，填写 HTTP(S) API 地址、API Key 和模型 ID。第一条连接成为 Main、TaskLead、Worker 的默认模型，也可分别覆盖。「测试连接」发送一次短请求，并不能证明工具、图片或 Thinking 能力。模型请求使用配置的网络服务。详见[配置](./configuration)。
+打开 **全局设置 → 模型**，添加 Anthropic 或 OpenAI 兼容连接，填写 HTTP(S) API 地址、API Key 和模型 ID。第一条连接成为 Main、TaskLead、Worker 的默认模型，也可分别覆盖。「测试连接」发送一次短请求，并不能证明工具、图片或 Thinking 能力。模型请求使用配置的网络服务。详见[配置](./configuration)。
 
 ## 3. 执行前评审
 
