@@ -1,6 +1,12 @@
 # Product source and publication notes
 
-The site recommends launching PiDone with `npx @pphboy/pidone`. The homepage version corresponds to [GitHub Release v0.5.0](https://github.com/pphboy/pidone/releases/tag/v0.5.0), built from product commit `f7e46b294d507a5a8ff77c38b70b87e818edc978`.
+The homepage recommends `npx @pphboy/pidone` for the stable release. The stable version shown is [GitHub Release v0.5.0](https://github.com/pphboy/pidone/releases/tag/v0.5.0), built from product commit `f7e46b294d507a5a8ff77c38b70b87e818edc978`.
+
+## 0.6.0 preview
+
+- [PiDone v0.6.0-rc.1](https://github.com/pphboy/pidone/releases/tag/v0.6.0-rc.1) comes from product commit `a446c2f8ae5a21dff8d2f34192c142ae8a7bb582`. The preview supports macOS Intel x64, macOS Apple Silicon arm64, Windows x64, and Linux x64 through npm.
+- The four [npm installation checks](https://github.com/pphboy/pidone/actions/runs/49281320961) use the same tarball with SHA-256 `e6b93c5a1348c58bbde36721eac2cf409a06b0c81ee92db90882ced7ed396573`.
+- The [preview usage guide](https://github.com/pphboy/pidone/blob/v0.6.0-rc.1/docs/usage.md) covers model context windows, automatic compaction, reply recovery, and session names.
 
 ## Repository and release evidence
 

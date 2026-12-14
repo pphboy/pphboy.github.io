@@ -52,7 +52,7 @@ const guide = computed(() => withBase(zh.value ? '/zh/guide/installation.html' :
     </div>
    </div>
    <span class="ph-copy-status" :class="{ 'ph-copy-error': copyStatus === text.failed }" role="status">{{ copyStatus }}</span>
-   <small>{{ release.tag }} · {{ text.platforms }}</small>
+   <small>{{ release.tag }} · {{ text.platforms }}<template v-if="release.previewTag"> · <a class="ph-preview-link" :href="guide + '#preview'">{{ zh ? '试用 macOS 预发布版' : 'Try the macOS preview' }} {{ release.previewTag }}</a></template></small>
   </div>
   <div class="ph-demo" data-role="simulation">
    <div class="ph-demo-head"><div><img :src="withBase('/logo.png')" alt=""><strong>{{ text.board }}</strong><small>{{ text.simulation }}</small></div><button class="ph-button" type="button" data-action="run" :disabled="active" @click="run">▶ {{ active ? text.running : step === 7 ? text.again : text.run }}</button></div>

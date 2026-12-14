@@ -32,6 +32,11 @@
   text-decoration: none;
   color: inherit;
 }
+
+.ph .ph-preview-link {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .ph button {
   cursor: pointer;
   font: inherit;
