@@ -32,6 +32,6 @@ For evaluation, use **Project settings → Task execution records**. The ZIP mas
 ## Source documents
 
 - [README](https://github.com/pphboy/pidone/blob/main/README.md) and [usage](https://github.com/pphboy/pidone/blob/main/docs/usage.md)
-- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md) and [packaging and verification](https://github.com/pphboy/pidone/blob/v0.5.0/docs/validation.md)
+- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md) and [packaging and verification](https://github.com/pphboy/pidone/blob/v0.6.0/docs/validation.md)
 
 See [Installation](../guide/installation) to start PiDone with `npx`.

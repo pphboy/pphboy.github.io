@@ -1,19 +1,13 @@
 # Product source and publication notes
 
-The homepage recommends `npx @pphboy/pidone` for the stable release. The stable version shown is [GitHub Release v0.5.0](https://github.com/pphboy/pidone/releases/tag/v0.5.0), built from product commit `f7e46b294d507a5a8ff77c38b70b87e818edc978`.
-
-## 0.6.0 preview
-
-- [PiDone v0.6.0-rc.1](https://github.com/pphboy/pidone/releases/tag/v0.6.0-rc.1) comes from product commit `a446c2f8ae5a21dff8d2f34192c142ae8a7bb582`. The preview supports macOS Intel x64, macOS Apple Silicon arm64, Windows x64, and Linux x64 through npm.
-- The four [npm installation checks](https://github.com/pphboy/pidone/actions/runs/49281320961) use the same tarball with SHA-256 `e6b93c5a1348c58bbde36721eac2cf409a06b0c81ee92db90882ced7ed396573`.
-- The [preview usage guide](https://github.com/pphboy/pidone/blob/v0.6.0-rc.1/docs/usage.md) covers model context windows, automatic compaction, reply recovery, and session names.
+The homepage recommends `npx @pphboy/pidone`. The version shown is [GitHub Release v0.6.0](https://github.com/pphboy/pidone/releases/tag/v0.6.0), built from product commit `a584b64f25e86184e38cb53795cbc8276332d2e9`.
 
 ## Repository and release evidence
 
 - The public product repository is [pphboy/pidone](https://github.com/pphboy/pidone).
-- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their respective platforms in [GitHub Actions 49120870966](https://github.com/pphboy/pidone/actions/runs/49120870966).
-- Both runners installed the same npm tarball from empty caches. Its SHA-256 is `eba24d4ddc7c894d0179fba574db8fa7255a56cd92193b91417df75177984d91`.
-- The [v0.5.0 usage guide](https://github.com/pphboy/pidone/blob/v0.5.0/docs/usage.md) covers the Global settings and Project settings split, project model usage, and task execution record exports.
+- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their respective platforms in [GitHub Actions 49285966624](https://github.com/pphboy/pidone/actions/runs/49285966624).
+- Linux x64, Windows x64, macOS Intel x64, and macOS Apple Silicon arm64 use the same npm tarball for fresh-cache installation. Its SHA-256 is `3ac0b0a02127f23991fd0ab54d08f3387d7eff40d51d1cc04e16bc41db029e07`.
+- The [v0.6.0 usage guide](https://github.com/pphboy/pidone/blob/v0.6.0/docs/usage.md) covers model context windows, automatic compaction, reply recovery, and session names.
 - `.github/workflows/native-package.yml` and `docs/validation.md` document the release checks.
 
 ## Verified product facts and source paths
@@ -23,7 +17,7 @@ All paths below are relative to the product checkout unless noted. Use the curre
 | Subject | Evidence and accurate wording |
 | --- | --- |
 | Brand | `src/web/assets/pidone-logo.png` is the official application asset. Website `docs/public/logo.png` has the same SHA-256 `8997acf229de76ec64772f2c7dfd4409595d79fad7e9843f2a769c4b028d50d8`. `docs/assets/pidone-logo.jpg` is the README image. |
-| Source setup | `README.md`, `package.json`, `docs/validation.md` list Node.js 24, pnpm 10.29.2 for source builds, system Git 2.43.0 or later, and Windows/Linux x64. Packaging checks use Ubuntu 22.04 and Windows Server 2022. OpenSpec CLI 2.0.0 and Pi SDK 1.0.2 are pinned. |
+| Source setup | `README.md`, `package.json`, `docs/validation.md` list Node.js 24, pnpm 10.29.2 for source builds, and system Git 2.43.0 or later. Native archive checks use Ubuntu 22.04 and Windows Server 2022. npm installation checks also cover macOS Intel and Apple Silicon. OpenSpec CLI 2.0.0 and Pi SDK 1.0.2 are pinned. |
 | Package and endpoint | `README.md`, `src/server/cli.ts`, distribution guide: unpack compatible native package preserving Linux permissions/symlinks, run `node dist/server/cli.js serve` in `pidone/`; `http://127.0.0.1:4310` by default, optional `--port <port>`. Local Host and browser-origin validation. The archive includes OpenSpec CLI. Host Git, project-specific tools, and any noninteractive Git credentials are provided by the user. |
 | Project and models | `docs/usage.md` (project control panel, model settings): one local service manages Git repository roots, each with per-project Runtime. Initial commit and `openspec/config.yaml` required for Task creation (not necessarily registration). Global settings → Models: Anthropic or OpenAI compatible API, HTTP(S) address, API key, model ID; first connection default, three role overrides optional. Connection test makes one short request, does not validate all capabilities. Key stays on server, API read does not return saved plaintext. Provider calls use configured network service. Supported explicit Pi settings may work before enabling global models. |
 | Review and execution | `README.md`, `docs/usage.md` (task execution), `docs/harness.md`, `openspec/specs/openspec-delivery/spec.md`: Main explores and proposes scope, user approves scope to draft OpenSpec, then reviews proposal and confirms create/execute. Task gets reviewed artifacts and own Git worktree before card publication; first Worker starts In progress. TaskLead coordinates up to three concurrent Workers per Task, shared worktree, dependency/write-range coordination. TODO comes from actual OpenSpec tracking, not UI checkboxes. Main can perform explicit runtime start/stop/restart without new Task; new code changes require review. |
