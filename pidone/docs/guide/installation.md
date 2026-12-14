@@ -19,7 +19,7 @@ Continue with [Quick start](./quick-start) to open a project and configure a mod
 `0.6.0-rc.1` adds Intel and Apple Silicon Macs alongside Windows x64 and Linux x64. It includes inline session renaming, automatic Main session titles, and configurable model context windows and compaction.
 
 ```sh
-npx --package=https://github.com/pphboy/pidone/releases/download/v0.6.0-rc.1/pphboy-pidone-0.6.0-rc.1.tgz pidone
+npx @pphboy/pidone@next
 ```
 
 Open [http://127.0.0.1:4310](http://127.0.0.1:4310) after it starts. See the [preview release notes](https://github.com/pphboy/pidone/releases/tag/v0.6.0-rc.1).

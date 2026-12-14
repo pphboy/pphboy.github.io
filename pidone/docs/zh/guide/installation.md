@@ -19,7 +19,7 @@ npx @pphboy/pidone
 `0.6.0-rc.1` 支持 Intel Mac、Apple Silicon Mac、Windows x64 和 Linux x64。该版本增加了会话行内改名、Main 自动标题，以及可配置的模型上下文窗口和压缩策略。
 
 ```sh
-npx --package=https://github.com/pphboy/pidone/releases/download/v0.6.0-rc.1/pphboy-pidone-0.6.0-rc.1.tgz pidone
+npx @pphboy/pidone@next
 ```
 
 服务启动后打开 [http://127.0.0.1:4310](http://127.0.0.1:4310)。详见[预发布说明](https://github.com/pphboy/pidone/releases/tag/v0.6.0-rc.1)。
