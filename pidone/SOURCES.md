@@ -1,6 +1,6 @@
 # Product source and publication notes
 
-The homepage links to [GitHub Release v0.7.0](https://github.com/pphboy/pidone/releases/tag/v0.7.0), built from product commit `572f6e38492ea12bdc5bd15a19be4fda8bbbc2ea`. The command `npx @pphboy/pidone` currently installs 0.6.0 from the npm registry.
+The homepage links to [GitHub Release v0.7.0](https://github.com/pphboy/pidone/releases/tag/v0.7.0), built from product commit `572f6e38492ea12bdc5bd15a19be4fda8bbbc2ea`. The command `npx @pphboy/pidone` installs 0.7.0 from the npm registry.
 
 ## Repository and release evidence
 

@@ -1,6 +1,6 @@
 # 安装
 
-[PiDone 0.7.0 GitHub Release](https://github.com/pphboy/pidone/releases/tag/v0.7.0) 提供 Windows x64 和 Linux x64 原生归档，以及可通过 npm 安装的归档。npm registry 当前提供 PiDone 0.6.0。
+[PiDone 0.7.0 GitHub Release](https://github.com/pphboy/pidone/releases/tag/v0.7.0) 提供 Windows x64 和 Linux x64 原生归档，以及可通过 npm 安装的归档。同一版本也可从 npm registry 安装。
 
 PiDone 支持 Windows x64、Linux x64、macOS Intel（x64）和 macOS Apple Silicon（arm64）。请安装 Node.js 24，并确保 PATH 中有 Git 2.43.0 或更新版本。Windows 使用 Git for Windows。
 

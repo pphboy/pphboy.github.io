@@ -1,6 +1,6 @@
 # Installation
 
-The [PiDone 0.7.0 GitHub release](https://github.com/pphboy/pidone/releases/tag/v0.7.0) provides native archives for Windows x64 and Linux x64, plus a tarball that can be installed with npm. The npm registry currently serves PiDone 0.6.0.
+The [PiDone 0.7.0 GitHub release](https://github.com/pphboy/pidone/releases/tag/v0.7.0) provides native archives for Windows x64 and Linux x64, plus a tarball that can be installed with npm. The same version is available from the npm registry.
 
 PiDone runs locally on Windows x64, Linux x64, macOS Intel (x64), and macOS Apple Silicon (arm64). Install Node.js 24 and put Git 2.43.0 or later on your PATH. On Windows, use Git for Windows.
 
