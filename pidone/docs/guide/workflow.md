@@ -6,12 +6,12 @@ Main explores the project and presents a scope. You can continue discussing; app
 
 ## Task and team
 
-PiDone creates a dedicated Git worktree and checks the reviewed artifacts before the card appears. The first Worker actually starting moves the Task to In progress. TaskLead reviews the plan, delegates implementation and checks, and coordinates dependencies and write ranges among up to three concurrent Workers per Task. TODOs come from the actual OpenSpec tracking file, not decorative UI checkboxes.
+PiDone creates a dedicated Git worktree and checks the reviewed artifacts before the card appears. TaskLead works directly by default (Single). It can delegate implementation and checks to Workers (Multi) when parallel work, independent review, or separate context is useful. In Multi, TaskLead coordinates dependencies and file ownership, with up to three concurrent Workers per Task by default. Follow the actual OpenSpec checklist in Task details and see the execution strategy in Run Details.
 
 You can ask the Task conversation about progress or discuss work within the confirmed goal. A material goal change goes back through confirmation. Pausing a running Task stops its scope; stopping a Main reply only stops that reply.
 
 ## Verify and deliver
 
-TaskLead checks project-appropriate tests and fixes failures, then handles local integration, checks the integrated version, and verifies a running preview and browser behavior where applicable. Evidence must match the actual goal and version; a fixture or self-report alone is not proof. Unrelated local changes are preserved or integration reports a blocker. The originating Main conversation reports the delivery and available entry. Inspect the result yourself; no remote publication is implied.
+Each delivery candidate has a version and evidence tied to the confirmed goal. Choose automatic delivery or require human approval when creating the task. In human review, use the candidate's evidence, try a preview when available, and request revisions or approve the version for merge. PiDone checks the integrated result before completing the task. Main reports the result in the originating conversation. Integration targets the local Git branch.
 
 Next: [Workbench](./workbench) · [Technical reference](../reference/).
