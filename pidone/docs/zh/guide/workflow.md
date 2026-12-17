@@ -6,7 +6,7 @@ Main 探索项目并提出范围。你可以继续讨论；批准范围后才开
 
 ## Task 与团队
 
-PiDone 先创建独立 Git worktree，校验已评审的工件，再显示卡片。TaskLead 默认直接实施和验证（Single）。适合并行、独立复核或上下文隔离时，可委派 Worker 实施和检查（Multi）。Multi 模式下，TaskLead 协调依赖与写入范围，每个 Task 默认最多三个 Worker 并发。任务详情显示 OpenSpec 检查清单，「运行详情」显示执行策略。
+PiDone 先创建独立 Git worktree，校验已评审的工件，再显示卡片。TaskLead 默认将实施交给 Worker，自己负责关键决策、独立复核和交付。相关工作优先交给同一个 Worker 连续实施和定向复测，能独立推进的工作可并行。TaskLead 协调依赖与写入范围，每个 Task 默认最多三个 Worker 并发。任务详情显示 OpenSpec 检查清单，「运行详情」显示执行策略。
 
 你可以在 Task 会话询问进度或讨论已确认目标内的工作。实质目标变更须重新确认。暂停运行中的 Task 会停止整个范围；停止 Main 回复只停止当前回复。
 

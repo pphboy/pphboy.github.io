@@ -6,7 +6,7 @@ Main explores the project and presents a scope. You can continue discussing; app
 
 ## Task and team
 
-PiDone creates a dedicated Git worktree and checks the reviewed artifacts before the card appears. TaskLead works directly by default (Single). It can delegate implementation and checks to Workers (Multi) when parallel work, independent review, or separate context is useful. In Multi, TaskLead coordinates dependencies and file ownership, with up to three concurrent Workers per Task by default. Follow the actual OpenSpec checklist in Task details and see the execution strategy in Run Details.
+PiDone creates a dedicated Git worktree and checks the reviewed artifacts before the card appears. TaskLead delegates implementation to Workers by default and handles decisions, independent review, and delivery. One Worker can handle related implementation and focused checks. TaskLead can run independent work in parallel and coordinates dependencies and file ownership. The default limit is three concurrent Workers per Task. Follow the actual OpenSpec checklist in Task details and see the execution strategy in Run Details.
 
 You can ask the Task conversation about progress or discuss work within the confirmed goal. A material goal change goes back through confirmation. Pausing a running Task stops its scope; stopping a Main reply only stops that reply.
 
