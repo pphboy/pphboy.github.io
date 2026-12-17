@@ -268,7 +268,7 @@
 }
 .ph-board {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 9px;
   padding: 10px;
   background: var(--pd-bg);
@@ -695,3 +695,8 @@
     scroll-behavior: auto!important;
   }
 }
+
+.ph-manual { padding: 6px 16px; border-bottom: 1px solid var(--pd-line); background: var(--pd-bg); color: var(--pd-secondary); font-size: 12px; }
+.ph-approve { display: block; margin-top: 8px; padding: 5px 8px; border: 1px solid #e4b976; border-radius: 5px; background: #fff4df; color: #643c0f; font-size: 12px; font-weight: 650; text-align: left; }
+.ph-lane[data-lane=review] .ph-card { border-left: 3px solid #b36612; }
+@media(max-width:680px) { .ph-lane .ph-empty { display: none; } .ph-lane-title { padding-bottom: 2px; } }

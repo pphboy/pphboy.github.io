@@ -42,7 +42,7 @@ try {
       await page.locator('.VPDoc h1').getByText(expectedLocale ? '安装' : 'Installation', { exact: true }).waitFor({ state: 'visible' })
       await ready()
     }
-    const shot = async suffix => { await ready(); await page.screenshot({ path: join(screenshots, `${name}-${suffix}.png`) }) }
+    const shot = async suffix => { if (width !== 1440) return; await ready(); await page.screenshot({ path: join(screenshots, `${name}-${suffix}.png`) }) }
     const sectionShot = async (selector, suffix) => {
       await page.locator(selector).evaluate(el => window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY - 70)))
       await shot(suffix)
@@ -61,44 +61,80 @@ try {
     {
       await sectionShot('#pillars', 'bento')
       await sectionShot('#lifecycle', 'lifecycle')
-      await page.screenshot({ path: join(screenshots, `${name}-full.png`), fullPage: true })
+
     }
     const task = page.locator('[data-role=task]')
     const run = page.locator('[data-action=run]')
     const reset = page.locator('[data-action=reset]')
     const lane = value => page.locator(`[data-lane=${value}] [data-role=task]`)
-    await lane('queued').waitFor()
-    await run.click(); await lane('running').waitFor()
+    const checkBoard = async expected => {
+      assert((await page.locator('[data-lane]').evaluateAll(els => els.map(e => e.dataset.lane))).join(',') === 'queued,running,review,completed', `${name}: lane order`)
+      assert(await task.count() === 1 && await lane(expected).count() === 1, `${name}: current task`)
+      const titles = page.locator('.ph-lane-title')
+      const labels = locale ? ['待开始','进行中','待审核','已完成'] : ['Queued','In progress','In review','Completed']
+      const boxes = []
+      for (let i = 0; i < 4; i++) {
+        assert(await titles.nth(i).isVisible() && (await titles.nth(i).innerText()).includes(labels[i]), `${name}: lane title ${labels[i]}`)
+        boxes.push(await page.locator('[data-lane]').nth(i).boundingBox())
+      }
+      assert(boxes.every(Boolean) && boxes.slice(1).every((box, i) => width === 390 ? box.y >= boxes[i].y + boxes[i].height - 1 : Math.abs(box.y - boxes[0].y) < 2 && box.x > boxes[i].x), `${name}: lane geometry`)
+      if (width === 390) for (const empty of await page.locator('.ph-empty').all()) assert(!await empty.isVisible(), `${name}: empty lane expanded`)
+      await noOverflow(`${name} ${expected}`)
+    }
+    const initialLog = await page.locator('[role=log]').innerText()
+    const checkReset = async () => {
+      await lane('queued').waitFor()
+      assert((await page.locator('[data-role=steps]').innerText()).includes('1 / 8') && await page.locator('[data-role=timer]').innerText() === '00:00:00' && await page.locator('[role=log]').innerText() === initialLog, `${name}: reset state`)
+    }
+    const tabTo = async target => {
+      for (let i = 0; i < 20 && !await target.evaluate(el => document.activeElement === el); i++) await page.keyboard.press('Tab')
+      assert(await target.evaluate(el => document.activeElement === el), `${name}: keyboard target unreachable`)
+    }
+    await lane('queued').waitFor(); await checkBoard('queued')
+    await page.locator('[data-action=copy]').focus(); await tabTo(run); await page.keyboard.press('Enter'); await lane('running').waitFor(); await checkBoard('running')
     assert(await run.isDisabled(), `${name}: running button enabled`)
     await reset.click(); await lane('queued').waitFor()
-    assert((await page.locator('[data-role=steps]').innerText()).includes('1 / 8'), 'reset progress')
-    assert(await page.locator('[data-role=timer]').innerText() === '00:00:00', 'reset timer')
+    await checkReset()
     await page.waitForTimeout(1500); await lane('queued').waitFor()
     await run.click()
     const seen = []
-    let lastTime = -1
+    let lastTimer = 0
     const deadline = Date.now() + 15000
     while (Date.now() < deadline) {
-      const { progress, timer, log } = await page.evaluate(() => ({
-        progress: document.querySelector('[data-role=steps]').innerText,
-        timer: document.querySelector('[data-role=timer]').innerText,
-        log: document.querySelector('[role=log]').innerText
-      }))
+      const { progress, log } = await page.evaluate(() => ({ progress: document.querySelector('[data-role=steps]').innerText, log: document.querySelector('[role=log]').innerText }))
+      const timer = (await page.locator('[data-role=timer]').innerText()).split(':').reduce((n, part) => n * 60 + Number(part), 0)
+      assert(timer >= lastTimer, `${name}: timer decreased`); lastTimer = timer
       const count = Number(progress.match(/(\d+)\s*\//)?.[1])
-      const seconds = timer.split(':').reduce((n, v) => n * 60 + Number(v), 0)
-      assert(Number.isFinite(seconds) && seconds >= lastTime, `${name}: timer decreased or invalid`)
-      lastTime = seconds
       if (seen.at(-1) !== count) seen.push(count)
       if (count === 5) assert(/type|类型/i.test(log), 'type check log missing')
       if (count === 6) assert(/test|测试/i.test(log), 'test log missing')
-      if (count === 7) assert(/browser|浏览器/i.test(log), 'browser verification log missing')
-      if (count === 8) break
+      if (count === 7) break
       await page.waitForTimeout(100)
     }
-    assert(seen.join(',') === '2,3,4,5,6,7,8', `${name}: unexpected sequence ${seen}`)
-    await lane('completed').waitFor()
-    assert(/integration|整合/i.test(await page.locator('[role=log]').innerText()), 'integration log missing')
-    await run.click(); await lane('running').waitFor(); await lane('completed').waitFor({ timeout: 15000 })
+    assert(seen.join(',') === '2,3,4,5,6,7', `${name}: unexpected sequence ${seen}`)
+    await lane('review').waitFor(); await checkBoard('review')
+    assert(/candidate v1|候选版本 v1/i.test(await task.innerText()), `${name}: candidate missing`)
+    assert(/sample checks passed|示例检查通过/i.test(await page.locator('[role=log]').innerText()), `${name}: candidate checks missing`)
+    assert((await run.innerText()).includes(locale ? '待审核' : 'In review'), `${name}: review button label`)
+    assert(/not merged|尚未合并/i.test(await page.locator('[role=log]').innerText()), `${name}: review log missing`)
+    assert(/browser|浏览器/i.test(await page.locator('[role=log]').innerText()), `${name}: browser verification log missing`)
+    const frozen = await page.locator('[data-role=timer]').innerText()
+    await page.waitForTimeout(2500)
+    assert(await page.locator('[data-role=timer]').innerText() === frozen && (await task.innerText()).includes('7 / 8'), `${name}: review advanced`)
+    await sectionShot('.ph-demo', 'review')
+    await reset.click(); await checkReset(); await run.click(); await lane('review').waitFor({timeout:15000})
+    const approve = page.locator('[data-action=approve]')
+    await page.locator('[data-action=copy]').focus(); await tabTo(approve)
+    await page.keyboard.press('Enter'); await lane('running').waitFor(); await checkBoard('running')
+    assert(/simulat|模拟/i.test(await page.locator('[role=log]').innerText()), 'merge log missing')
+    assert(await reset.evaluate(el => document.activeElement === el), `${name}: approval focus destination`)
+    await page.keyboard.press('Enter'); await checkReset(); await page.waitForTimeout(1500); await checkReset(); await run.click(); await lane('review').waitFor({timeout:15000})
+    await page.locator('[data-action=copy]').focus(); await tabTo(approve); await page.keyboard.press('Enter'); await lane('completed').waitFor(); await checkBoard('completed')
+    assert((await task.innerText()).includes('8 / 8'), 'completed progress')
+    assert(/post-integration checks passed|整合后检查通过/i.test(await page.locator('[role=log]').innerText()), 'post-integration checks missing')
+    await run.click(); await lane('running').waitFor(); await lane('review').waitFor({ timeout: 15000 })
+    await page.locator('[data-action=approve]').click(); await lane('completed').waitFor()
+    await reset.click(); await checkReset()
     for (const tab of await page.locator('[data-stage]').all()) {
       const before = await page.locator('.ph-artifact').innerText()
       await tab.focus(); await page.keyboard.press('Enter')
