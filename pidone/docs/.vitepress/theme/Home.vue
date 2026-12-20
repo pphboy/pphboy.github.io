@@ -33,6 +33,7 @@ const zhArtifacts = ['# 任务\n- [ ] 评审当前设置布局\n- [ ] 实施已�
 const values = ['Node.js 24 + Pi SDK','Main / TaskLead / Worker','OpenSpec','Git Worktree','Project tests + browser checks','SQLite + files','Anthropic / OpenAI compatible','Windows / Linux / macOS']
 const commands = 'npx @pphboy/pidone'
 const releaseUrl = `https://github.com/pphboy/pidone/releases/tag/${release.tag}`
+const releaseLabel = computed(() => zh.value ? '工作台性能更新' : 'Workbench performance update')
 const npmLabel = computed(() => zh.value ? `npm 当前版本为 v${release.npmVersion}` : `npm currently ships v${release.npmVersion}`)
 async function copy() { try { await navigator.clipboard.writeText(commands); copyStatus.value = text.value.copied } catch { copyStatus.value = text.value.failed } }
 const guide = computed(() => withBase(zh.value ? '/zh/guide/installation.html' : '/guide/installation.html'))
@@ -63,7 +64,7 @@ const guide = computed(() => withBase(zh.value ? '/zh/guide/installation.html' :
     </div>
    </div>
    <span class="ph-copy-status" :class="{ 'ph-copy-error': copyStatus === text.failed }" role="status">{{ copyStatus }}</span>
-   <small><a :href="releaseUrl">{{ release.tag }} · GitHub</a> · {{ npmLabel }}</small>
+   <small><a :href="releaseUrl">{{ release.tag }} · {{ releaseLabel }}</a> · {{ npmLabel }}</small>
   </div>
   <div class="ph-demo" data-role="simulation">
    <div class="ph-demo-head"><div><img :src="withBase('/logo.png')" alt=""><strong>{{ text.board }}</strong><small>{{ text.simulation }}</small></div><button class="ph-button" type="button" data-action="run" :disabled="active || state === 2" @click="run">▶ {{ active ? text.running : state === 2 ? reviewText.states[2] : step === 7 ? text.again : text.run }}</button></div>

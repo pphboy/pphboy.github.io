@@ -1,14 +1,16 @@
 # Product source and publication notes
 
-The homepage links to [GitHub Release v0.8.0](https://github.com/pphboy/pidone/releases/tag/v0.8.0), built from product commit `0ea0d9cea6e7a897cc7a0e3b87ac82f21688cd0a`. The command `npx @pphboy/pidone` installs 0.8.0 from the npm registry.
+The homepage links to [GitHub Release v0.11.0](https://github.com/pphboy/pidone/releases/tag/v0.11.0), built from product commit `75a5511c64db6c841b6c29c8e2d6f9709a6f5a03`. The command `npx @pphboy/pidone` uses the npm `latest` tag, which pointed to [0.11.0](https://www.npmjs.com/package/@pphboy/pidone/v/0.11.0) at verification.
 
 ## Repository and release evidence
 
 - The public product repository is [pphboy/pidone](https://github.com/pphboy/pidone).
-- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their respective platforms in [GitHub Actions 49995665588](https://github.com/pphboy/pidone/actions/runs/49995665588).
-- Linux x64, Windows x64, macOS Intel x64, and macOS Apple Silicon arm64 use the same npm tarball for fresh-cache installation. Its SHA-256 is `0b4477586c76b38a1fb9be0d1a3073b24ddf9c9f47c5538c1bf1ae4b8428b8f9`.
-- The [v0.8.0 usage guide](https://github.com/pphboy/pidone/blob/v0.8.0/docs/usage.md) covers execution strategies, the versioned delivery review, Skills, and memory.
+- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their respective platforms. All four npm installation jobs passed using the same tarball. [GitHub Actions 50580635827](https://github.com/pphboy/pidone/actions/runs/50580635827)
+- The downloaded npm tarball matches the GitHub Release attachment. Its SHA-256 is `c02b90047952d00aebde512cba61b16797e3a2aad4d1dad0c41a89a5addbc0b0`.
+- The v0.11.0 user guide covers session actions and scoped workbench updates. The benchmark uses an isolated production build with controlled data. [English guide](https://github.com/pphboy/pidone/blob/v0.11.0/docs/usage.en.md) · [简体中文指南](https://github.com/pphboy/pidone/blob/v0.11.0/docs/usage.md) · [Benchmark comparison](https://github.com/pphboy/pidone/blob/v0.11.0/benchmarks/workbench/comparison.md)
 - `.github/workflows/native-package.yml` and `docs/validation.md` document the release checks.
+
+The previous website update referenced product commit `0ea0d9cea6e7a897cc7a0e3b87ac82f21688cd0a` and npm tarball SHA-256 `0b4477586c76b38a1fb9be0d1a3073b24ddf9c9f47c5538c1bf1ae4b8428b8f9`. [Historical v0.8.0 release](https://github.com/pphboy/pidone/releases/tag/v0.8.0) · [Historical packaging run](https://github.com/pphboy/pidone/actions/runs/49995665588)
 
 ## Verified product facts and source paths
 
