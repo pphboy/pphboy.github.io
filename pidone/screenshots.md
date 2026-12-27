@@ -1,7 +1,12 @@
 # Screenshot provenance
 
-`board.png`, `evolution.png`, and `team.png` are the actual PiDone UI at source commit `13ef25cbb40760a89e583f1d3c08541de1aee212`, populated using the synthetic `/__test/evolution/setup` and `/__test/live/setup` fixtures in `tests/e2e-server.ts`. The displayed project name, task titles and IDs are generated fixtures, not personal project data. No model was invoked.
+The four English screenshots use the built PiDone UI at `671f297d113076d5c8f363def75d77462e2ccd51`. The subsequent screenshot and version commits brought these images into [v0.13.0](https://github.com/pphboy/pidone/tree/v0.13.0/docs/assets/screenshots). Each website file is a byte-for-byte copy of the corresponding product PNG.
 
-Capture: with installed upstream dependencies and built `dist/web`, run `tests/e2e-server.ts` using `tsx` with a fresh temporary `HOME` and `TMPDIR`, `HOST=127.0.0.1`, and an unused `PIDONE_E2E_PORT`. POST to both fixture setup endpoints, open `/projects/P-000000000001` in Playwright Chromium at 1440×900, wait for `.task-card`, and screenshot. Stop the fixture server and delete the temporary directories afterwards. The test server creates its own temporary Git repository, SDK and data directories via `tests/helpers.ts`.
+| Website | Product file in `docs/assets/screenshots/` | View |
+| --- | --- | --- |
+| `board.png` | `01-workbench.png` | Board and Main conversation |
+| `planning.png` | `02-planning.png` | OpenSpec proposal |
+| `team.png` | `03-execution.png` | Team and public execution log |
+| `evolution.png` | `04-evolution.png` | Task evolution |
 
-The evolution and team views were captured in English UI using the same isolated fixture setup. The Team view shows the synthetic evolution task and its generated execution log. Temporary project names and IDs are fixture-generated; no private project data or model calls were used.
+The capture used a temporary Notebook Git repository, a separate PiDone data directory and the project test server. The setup built on `tests/evolution-fixture.ts` and `tests/project-server.ts` to populate sample task, conversation and execution records with real local Git relationships. Playwright Chromium captured each view at 1600×1000. No model was called.

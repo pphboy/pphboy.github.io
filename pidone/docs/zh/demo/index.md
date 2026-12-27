@@ -1,13 +1,21 @@
 # 产品演示
 
-下图是真实 PiDone 任务看板，内容是**合成测试夹具数据**，并非真实工作记录。夹具使用隔离的临时 Git 仓库和数据目录，没有调用真实模型。
+以下四张截图展示 PiDone 0.13.0 的 Notebook 示例项目。任务和日志来自演示数据，Git 分支在临时仓库中创建。演示使用独立数据目录，未调用模型。
 
-![PiDone 任务看板中的合成测试任务](/screenshots/board.png)
+## 看板与 Main 会话
 
-![任务演进视图](/screenshots/evolution.png)
+![看板与 Main 会话](/screenshots/board.png)
 
-![任务团队与执行日志](/screenshots/team.png)
+## 审阅 OpenSpec 提案
 
-在 PiDone 中打开项目即可查看任务看板，选择任务可查看详情和团队活动。任务演进视图展示任务与 Git 历史之间的关系。真实操作流程请参考[入门指南](../guide/quick-start.md)。
+![审阅 OpenSpec 提案](/screenshots/planning.png)
 
-[首页](../)的互动看板是独立的纯客户端模拟：它不会执行任务、访问项目或调用模型。
+## 团队与公开执行日志
+
+![团队与公开执行日志](/screenshots/team.png)
+
+## 任务演进与 Git 分支
+
+![任务演进与 Git 分支](/screenshots/evolution.png)
+
+[快速上手](../guide/quick-start.md)介绍如何在本机运行 PiDone。[首页](../)的互动看板在浏览器中模拟任务流程。

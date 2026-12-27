@@ -6,17 +6,23 @@ The board shows stages, recent public activity, team and checklist progress. Sea
 
 ## Copy a session ID
 
-Open **Session list** in Chat. Hover over a row, focus its title with the keyboard, or tap its time on a touchscreen to reveal actions. Use the copy icon on a Main or Task row to copy its full session ID (`S-…`). The list stays open and keeps your conversation, search and scroll position.
+Open **Session list** in Chat. Hover over a Main row or focus it with the keyboard, then select `⋯` to open its toolbar. On touchscreens, tap the time. Task rows show actions inline. Select the copy icon to copy the full session ID (`S-…`). The list stays open and preserves your conversation, search and scroll position.
 
 ## Delete a Main session
 
-Open the actions for an idle Main session, choose the trash icon, then confirm on that row. When the deletion completes, keyboard focus goes to the next visible title, or the previous one if the deleted row was last. If you moved focus while waiting, PiDone respects your new focus. When you delete the current session, PiDone opens a surviving Main session independently of the list's search results. [Session management in the user guide](https://github.com/pphboy/pidone/blob/v0.11.0/docs/usage.en.md)
+Open the toolbar for an idle Main session, choose the trash icon, then confirm on that row. When the deletion completes, keyboard focus goes to the next visible title, or the previous one if the deleted row was last. If you moved focus while waiting, PiDone respects your new focus. When you delete the current session, PiDone opens a surviving Main session independently of the list's search results. [Session management in the user guide](https://github.com/pphboy/pidone/blob/v0.13.0/docs/usage.en.md)
 
 ## Work while other conversations are active
 
 PiDone groups incoming text updates and keeps rendering scoped to the conversation receiving them. You can type or switch sessions while a background reply streams. Task detail reads start when the board or a detail view needs them, and overlapping reads share one request. [Performance comparison and test conditions](https://github.com/pphboy/pidone/blob/v0.11.0/benchmarks/workbench/comparison.md)
 
+## Read materials and run prototypes
+
+Read materials side by side in task details or enlarge them in a centered dialog. Try a prototype directly in Chat. Select **↗** on its Chat card, in the task preview or in the read-only source view to run that version in a new window or tab.
+
 ## Read progress and evidence
+
+When a model response disconnects, PiDone retries eligible requests. Check the reply activity or the public Worker log for the outcome.
 
 In Task details inspect TODOs and artifacts, then open Team for member-filtered public execution logs. Run details contains recorded execution, delivery, token use and materials where available. Private reasoning is not exposed; truncated or unrecorded output cannot be recovered. Task elapsed time excludes queued and paused intervals and does not add concurrent Workers together.
 

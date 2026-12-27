@@ -6,11 +6,13 @@
 
 | 项目 | 位置或行为 |
 | --- | --- |
-| 本机入口 | `http://127.0.0.1:4310`；可通过 `--port <port>` 修改 |
+| 本机入口 | `http://127.0.0.1:14310`；可通过 `--port <port>` 修改 |
 | 项目登记 | `~/.pidone/projects.sqlite` |
 | 模型 | `~/.pidone/model-settings.sqlite` |
 | Global 记忆 | `~/.pidone/memory.sqlite` |
 | 共享 Skills | `~/.pidone/agent-resources/skills/` |
+| MCP 服务器库 | `~/.pidone/mcp/servers.sqlite` |
+| 项目 MCP 授权 | `~/.pidone/projects/<ProjectID>/mcp-grants.sqlite` |
 | 项目数据 | `~/.pidone/projects/<ProjectID>/` |
 | Task worktree | 目标仓库的 `.pidone/worktrees/<TaskID>` |
 | 服务诊断 | `~/.pidone/logs/` |
@@ -31,7 +33,7 @@ PiDone 使用系统 Git，并读取适用的用户和仓库配置、hooks 与凭
 
 ## 源码文档
 
-- [README](https://github.com/pphboy/pidone/blob/main/README.md) 和[使用指南](https://github.com/pphboy/pidone/blob/main/docs/usage.md)
-- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md)、[打包与验收](https://github.com/pphboy/pidone/blob/v0.11.0/docs/validation.md)
+- [README](https://github.com/pphboy/pidone/blob/v0.13.0/README.md) 和[使用指南](https://github.com/pphboy/pidone/blob/v0.13.0/docs/usage.md)
+- [Harness](https://github.com/pphboy/pidone/blob/v0.13.0/docs/harness.md)、[打包与验收](https://github.com/pphboy/pidone/blob/v0.13.0/docs/validation.md)
 
 按[安装指南](../guide/installation)使用 `npx` 启动 PiDone。

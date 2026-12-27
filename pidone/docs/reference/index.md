@@ -6,11 +6,13 @@ This reference describes PiDone’s runtime, storage and input limits.
 
 | Item | Location or behavior |
 | --- | --- |
-| Local endpoint | `http://127.0.0.1:4310`; override with `--port <port>` |
+| Local endpoint | `http://127.0.0.1:14310`; override with `--port <port>` |
 | Project registry | `~/.pidone/projects.sqlite` |
 | Models | `~/.pidone/model-settings.sqlite` |
 | Global memory | `~/.pidone/memory.sqlite` |
 | Shared Skills | `~/.pidone/agent-resources/skills/` |
+| MCP server library | `~/.pidone/mcp/servers.sqlite` |
+| Project MCP grants | `~/.pidone/projects/<ProjectID>/mcp-grants.sqlite` |
 | Project data | `~/.pidone/projects/<ProjectID>/` |
 | Task worktree | Target repository `.pidone/worktrees/<TaskID>` |
 | Service diagnostics | `~/.pidone/logs/` |
@@ -31,7 +33,7 @@ For evaluation, use **Project settings → Task execution records**. The ZIP mas
 
 ## Source documents
 
-- [README](https://github.com/pphboy/pidone/blob/main/README.md) and [usage](https://github.com/pphboy/pidone/blob/main/docs/usage.md)
-- [Harness](https://github.com/pphboy/pidone/blob/main/docs/harness.md) and [packaging and verification](https://github.com/pphboy/pidone/blob/v0.11.0/docs/validation.md)
+- [README](https://github.com/pphboy/pidone/blob/v0.13.0/README.md) and [usage](https://github.com/pphboy/pidone/blob/v0.13.0/docs/usage.en.md)
+- [Harness](https://github.com/pphboy/pidone/blob/v0.13.0/docs/harness.en.md) and [packaging and verification](https://github.com/pphboy/pidone/blob/v0.13.0/docs/validation.md)
 
 See [Installation](../guide/installation) to start PiDone with `npx`.

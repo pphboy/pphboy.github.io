@@ -6,6 +6,14 @@ The home screen gear opens **Global settings**. Inside a project, the gear opens
 
 In **Global settings → Models**, configure the default connection and optional Main, TaskLead and Worker overrides. Settings are shared by projects for the same machine user. Keys are saved and used by the local server; the read API does not return saved plaintext. Changes apply to subsequent calls started from idle, not calls already running. A supported explicitly configured Pi model may still work before global model settings are enabled.
 
+The API Key field also accepts a whole environment reference such as `${OPENAI_API_KEY}`. PiDone saves the reference and reads the value from the service process. Set the variable in the environment that launches PiDone and restart the service after changing it.
+
+## MCP servers
+
+Add a STDIO or Streamable HTTP server under **Global settings → MCP**, or import `mcpServers` JSON. Select **Test connection** and check the local program or remote endpoint before confirming. STDIO programs run with your account's permissions. The test initializes the connection, lists tools and closes it.
+
+Under **Project settings → Agent**, select tools separately for Main, TaskLead and Worker. Each role starts with no grants. Selecting a server grants only the tools listed by the current test. You can also select individual tools. Narrow the selection in the proposal for a new task. To use Main instead, confirm the test and the grants separately on the card under your original message. [MCP setup and permissions](https://github.com/pphboy/pidone/blob/v0.13.0/docs/usage.en.md#mcp-servers)
+
 ## Compare model usage
 
 Open **Project settings → Model usage** to see the project's recorded token total. When the total is positive, a bar and percentage show each model's share. Expand a row to see the breakdown by Task and Main conversation. Select **Refresh** for the latest totals or **Retry** if the request fails.
@@ -18,6 +26,6 @@ The memory library has Project and Global scopes grouped by role. You can edit e
 
 ## Data and safety
 
-Project registration, models, Global memory and Skills live under `~/.pidone/`; project data lives under `~/.pidone/projects/<ProjectID>/`, while Task worktrees live in the target repository under `.pidone/worktrees/<TaskID>`. Browser drafts and preferences are separate. See [Technical reference](../reference/) for paths.
+Project registration, models, Global memory, Skills and the MCP server library live under `~/.pidone/`; project data lives under `~/.pidone/projects/<ProjectID>/`, while Task worktrees live in the target repository under `.pidone/worktrees/<TaskID>`. Browser drafts and preferences are separate. See [Technical reference](../reference/) for paths.
 
-Worktrees and per-project Runtime are **not an OS sandbox**: agents can use native files and commands. Review permissions, provider endpoints and material before use. Normal shutdown stops managed previews but retains files and reports; interrupted Tasks do not automatically resume on server restart. See the [upstream usage guide](https://github.com/pphboy/pidone/blob/main/docs/usage.md).
+Worktrees and per-project Runtime are **not an OS sandbox**: agents can use native files and commands. Review permissions, provider endpoints and material before use. Normal shutdown stops managed previews but retains files and reports; interrupted Tasks do not automatically resume on server restart. See the [upstream usage guide](https://github.com/pphboy/pidone/blob/v0.13.0/docs/usage.en.md).

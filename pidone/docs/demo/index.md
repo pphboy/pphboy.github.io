@@ -1,13 +1,21 @@
 # Product walkthrough
 
-This is the real PiDone task board with **synthetic fixture data**, not a record of real work. The fixture runs against an isolated temporary Git repository and data directory; no real model was called.
+These four screenshots show the Notebook example in PiDone 0.13.0. The tasks and logs use sample data. Git branches were created in a temporary repository with a separate data directory. No model was called.
 
-![PiDone task board showing synthetic fixture tasks](/screenshots/board.png)
+## Board and Main conversation
 
-![Task evolution view](/screenshots/evolution.png)
+![Board and Main conversation](/screenshots/board.png)
 
-![Task team and execution log](/screenshots/team.png)
+## OpenSpec proposal review
 
-In PiDone, open a project to inspect its task board, then select a task to inspect its details and team activity. The task evolution view shows relationships between tasks and their Git history. See the [getting started guide](../guide/quick-start.md) for the real workflow.
+![OpenSpec proposal review](/screenshots/planning.png)
 
-The interactive board on the [home page](../) is a separate, client-only simulation: it does not run tasks, access your project, or call a model.
+## Team and public execution log
+
+![Team and public execution log](/screenshots/team.png)
+
+## Task evolution and Git branches
+
+![Task evolution and Git branches](/screenshots/evolution.png)
+
+Follow [Quick start](../guide/quick-start.md) to run PiDone locally. The interactive board on the [home page](../) simulates the workflow in your browser.
