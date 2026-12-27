@@ -1,6 +1,6 @@
 # Product walkthrough
 
-These four screenshots show the Notebook example in PiDone 0.13.0. The tasks and logs use sample data. Git branches were created in a temporary repository with a separate data directory. No model was called.
+These six screenshots show the Notebook example in PiDone 0.14.0. The tasks and logs use sample data. Git branches were created in a temporary repository with a separate data directory. No model was called.
 
 ## Board and Main conversation
 
@@ -17,5 +17,13 @@ These four screenshots show the Notebook example in PiDone 0.13.0. The tasks and
 ## Task evolution and Git branches
 
 ![Task evolution and Git branches](/screenshots/evolution.png)
+
+## Global settings and role assignments
+
+![The model library and Worker override](/screenshots/settings.png)
+
+## Review a connection before deletion
+
+![Model connection deletion dialog](/screenshots/confirmation.png)
 
 Follow [Quick start](../guide/quick-start.md) to run PiDone locally. The interactive board on the [home page](../) simulates the workflow in your browser.

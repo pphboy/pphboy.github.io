@@ -10,7 +10,13 @@ Open **Session list** in Chat. Hover over a Main row or focus it with the keyboa
 
 ## Delete a Main session
 
-Open the toolbar for an idle Main session, choose the trash icon, then confirm on that row. When the deletion completes, keyboard focus goes to the next visible title, or the previous one if the deleted row was last. If you moved focus while waiting, PiDone respects your new focus. When you delete the current session, PiDone opens a surviving Main session independently of the list's search results. [Session management in the user guide](https://github.com/pphboy/pidone/blob/v0.13.0/docs/usage.en.md)
+Open the toolbar for an idle Main session and select the trash icon. Review the name and consequences in the dialog. **Cancel deletion** has initial focus. Choose **Confirm deletion** to proceed or press Escape to return to the list.
+
+If the list stays open and you keep focus there, focus moves to the next visible session title or the previous one if you deleted the last row. With no results, focus stays on the list and Tab reaches **Clear search**. Deleting the current session opens a surviving Main conversation from the full list, even if it falls outside the search results. [Session management](https://github.com/pphboy/pidone/blob/v0.14.0/docs/usage.en.md#permanently-delete-a-main-session)
+
+## Confirm actions and check results
+
+When deletion needs confirmation, a separate dialog shows the target and consequences while the row stays in place. After a confirmed deletion, project removal or task restore, a single notice appears briefly at the bottom of the window. If the outcome is uncertain, check the list before trying again. Removing a project from the list leaves its files on disk. [Deletion and removal feedback](https://github.com/pphboy/pidone/blob/v0.14.0/docs/usage.en.md#deletion-and-removal-feedback)
 
 ## Work while other conversations are active
 

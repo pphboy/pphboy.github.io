@@ -33,7 +33,7 @@ PiDone 使用系统 Git，并读取适用的用户和仓库配置、hooks 与凭
 
 ## 源码文档
 
-- [README](https://github.com/pphboy/pidone/blob/v0.13.0/README.md) 和[使用指南](https://github.com/pphboy/pidone/blob/v0.13.0/docs/usage.md)
-- [Harness](https://github.com/pphboy/pidone/blob/v0.13.0/docs/harness.md)、[打包与验收](https://github.com/pphboy/pidone/blob/v0.13.0/docs/validation.md)
+- [README](https://github.com/pphboy/pidone/blob/v0.14.0/README.zh-CN.md) 和[使用指南](https://github.com/pphboy/pidone/blob/v0.14.0/docs/usage.md)
+- [Harness](https://github.com/pphboy/pidone/blob/v0.14.0/docs/harness.md)、[打包与验收](https://github.com/pphboy/pidone/blob/v0.14.0/docs/validation.md)
 
 按[安装指南](../guide/installation)使用 `npx` 启动 PiDone。

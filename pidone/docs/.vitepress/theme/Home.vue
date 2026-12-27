@@ -33,7 +33,7 @@ const zhArtifacts = ['# 任务\n- [ ] 评审当前设置布局\n- [ ] 实施已�
 const values = ['Node.js 24 + Pi SDK','Main / TaskLead / Worker','OpenSpec','Git Worktree','Project tests + browser checks','SQLite + files','Anthropic / OpenAI compatible','Windows / Linux / macOS']
 const commands = 'npx @pphboy/pidone'
 const releaseUrl = `https://github.com/pphboy/pidone/releases/tag/${release.tag}`
-const releaseLabel = computed(() => zh.value ? 'MCP 工具与执行方案' : 'MCP tools and execution presets')
+const releaseLabel = computed(() => zh.value ? '工作台与设置更新' : 'Workbench and settings update')
 const npmLabel = computed(() => zh.value ? `npm 当前版本为 v${release.npmVersion}` : `npm currently ships v${release.npmVersion}`)
 async function copy() { try { await navigator.clipboard.writeText(commands); copyStatus.value = text.value.copied } catch { copyStatus.value = text.value.failed } }
 const guide = computed(() => withBase(zh.value ? '/zh/guide/installation.html' : '/guide/installation.html'))

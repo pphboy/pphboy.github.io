@@ -1,14 +1,16 @@
 # Product source and publication notes
 
-The homepage links to [GitHub Release v0.13.0](https://github.com/pphboy/pidone/releases/tag/v0.13.0), built from product commit `01178baacea532e1cc9485183c203cb8872c0c22`. The command `npx @pphboy/pidone` uses the npm `latest` tag, which pointed to [0.13.0](https://www.npmjs.com/package/@pphboy/pidone/v/0.13.0) at verification.
+The homepage links to [GitHub Release v0.14.0](https://github.com/pphboy/pidone/releases/tag/v0.14.0), built from product commit `41e85f136841a9a1aed75faf13fd5da3ad9239e5`. The command `npx @pphboy/pidone` uses the npm `latest` tag, which pointed to [0.14.0](https://www.npmjs.com/package/@pphboy/pidone/v/0.14.0) at verification.
 
 ## Repository and release evidence
 
 - The public product repository is [pphboy/pidone](https://github.com/pphboy/pidone).
-- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their respective platforms. All four npm installation jobs passed using the same tarball. [GitHub Actions 52077885955](https://github.com/pphboy/pidone/actions/runs/52077885955)
-- The downloaded npm tarball matches the GitHub Release attachment. Its SHA-256 is `9249e8653e8b79c13aee7bbb5d632d3a743b1c7d23c2122439560a7e2ecc4628`.
-- The v0.13.0 guides cover MCP permissions, execution presets, conversation controls and prototype previews. The performance comparison records the conditions for the earlier v0.11.0 benchmark. [English guide](https://github.com/pphboy/pidone/blob/v0.13.0/docs/usage.en.md) · [简体中文指南](https://github.com/pphboy/pidone/blob/v0.13.0/docs/usage.md) · [Benchmark comparison](https://github.com/pphboy/pidone/blob/v0.11.0/benchmarks/workbench/comparison.md)
+- The Linux x64 tar.gz and Windows x64 ZIP were built and verified on their respective platforms. All four npm installation jobs passed using the same tarball. [GitHub Actions 52132049939](https://github.com/pphboy/pidone/actions/runs/52132049939)
+- The downloaded npm tarball matches the GitHub Release attachment. Its SHA-256 is `7bd66c739d5bd65c0695a4b99475d6cc77ac74740877dd0919a146fd8145a39b`.
+- The v0.14.0 guides cover settings navigation, model assignments, confirmation dialogs and keyboard focus after deletion. The performance comparison records the conditions for the earlier v0.11.0 benchmark. [English guide](https://github.com/pphboy/pidone/blob/v0.14.0/docs/usage.en.md) · [简体中文指南](https://github.com/pphboy/pidone/blob/v0.14.0/docs/usage.md) · [Benchmark comparison](https://github.com/pphboy/pidone/blob/v0.11.0/benchmarks/workbench/comparison.md)
 - `.github/workflows/native-package.yml` and `docs/validation.md` document the release checks.
+
+The v0.13.0 website used product commit `01178baacea532e1cc9485183c203cb8872c0c22` and npm tarball SHA-256 `9249e8653e8b79c13aee7bbb5d632d3a743b1c7d23c2122439560a7e2ecc4628`. [v0.13.0 release](https://github.com/pphboy/pidone/releases/tag/v0.13.0) · [Packaging run](https://github.com/pphboy/pidone/actions/runs/52077885955)
 
 The v0.11.0 website used product commit `75a5511c64db6c841b6c29c8e2d6f9709a6f5a03` and npm tarball SHA-256 `c02b90047952d00aebde512cba61b16797e3a2aad4d1dad0c41a89a5addbc0b0`. [v0.11.0 release](https://github.com/pphboy/pidone/releases/tag/v0.11.0) · [Packaging run](https://github.com/pphboy/pidone/actions/runs/50580635827)
 
@@ -27,6 +29,7 @@ All paths below are relative to the product checkout unless noted. Use the curre
 | Review and execution | `README.md`, `docs/usage.md` (task execution), `docs/harness.md`, `openspec/specs/openspec-delivery/spec.md`: Main explores and proposes scope, user approves scope to draft OpenSpec, then reviews proposal and confirms create/execute. PiDone prepares reviewed artifacts and a Git worktree before publishing the Task card. TaskLead delegates implementation by default, keeps related work with one Worker, and runs independent work in parallel when useful. The first implementation Worker starts execution. The default limit is three concurrent Workers per Task. TaskLead coordinates dependencies and file ownership and reviews the deliverable. TODO comes from actual OpenSpec tracking, not UI checkboxes. Main can perform explicit runtime start/stop/restart without new Task; new code changes require review. |
 | Evidence and delivery | `openspec/specs/openspec-delivery/spec.md`, `docs/harness.md`, `docs/validation.md`: apply real project-appropriate checks; failure stays visible until fixed/retested; bind evidence to actual goal/version. A delivery version binds candidate evidence and any required human approval. Formal delivery includes spec sync and archival, local integration, and applicable checks on the integrated result. Unrelated local changes preserved or integration blocked; link returned to originating Main. Do not equate illustrative website progress, model self-report or fixture output to real proof. |
 | Workbench and evolution | `docs/usage.md` (workbench, task evolution, live execution): task search/title/ID/tags, details Task/Team, TODO/artifacts, member filter/public logs and Run details (token use, execution/delivery, used materials). Private reasoning is not public; truncated or unrecorded output cannot be recovered. Evolution uses available real Git relationships; execution dashed lines do not imply commits or delivery, missing history disclosed. Cumulative Task timing excludes queued/paused intervals, concurrent workers not added together. |
+| Confirmation and feedback | `docs/usage.md`, `src/web/components/ui.tsx` and `src/web/components/memory.tsx`. A separate dialog identifies the target of a permanent deletion. A brief notice reports the result. Memory deletion returns keyboard focus to a visible neighbor or the search field. |
 | Skills and memory | `docs/usage.md`, `docs/harness.md`: Global settings → Skills manages the user-wide library and imports valid SKILL.md and supporting files. Project settings → Agent assigns Skills for each role; all Workers share role config; changes apply to later idle calls, active referenced Skill content cannot be modified/deleted via manager. Project and Global memories grouped by role, stored in SQLite; user edits directly, Main proposals require explicit confirmation; TaskLead/Worker read own groups on demand, successful Task reads may be recorded as snapshots, not proof of adoption. |
 | MCP and execution presets | `docs/usage.md` (MCP servers and task handoff), `src/server/mcp-grants.ts` and `src/server/runtime.ts`. Servers use STDIO or Streamable HTTP. Select tested tools by role in Project settings → Agent. For an existing task, Team → Members opens the preset controls. Models and Skills are applied together, with a separate MCP confirmation. |
 | Storage | `docs/usage.md` data and configuration: `~/.pidone/projects.sqlite`, `model-settings.sqlite`, `mcp/servers.sqlite`, `memory.sqlite`, `agent-resources/skills/`, projects under `~/.pidone/projects/<ProjectID>/` (tasks/sessions/SDK context/attachments/prototypes/evidence/project memory/config and `mcp-grants.sqlite`), service logs `~/.pidone/logs/`; target repo `.pidone/worktrees/<TaskID>`. Browser draft/layout/preferences separate. Task status/events SQLite; requirements/checklist OpenSpec; original context Pi SDK session manager. |
@@ -34,9 +37,13 @@ All paths below are relative to the product checkout unless noted. Use the curre
 
 For further product facts, refer to `openspec/specs/{agent-harness,agent-memory,git-execution,model-configuration,npm-distribution,openspec-delivery,project-management,project-model-usage,project-skills,task-execution-monitor,task-runtime,task-workbench}/spec.md` and the current usage guide. Actual UI screenshots must come from isolated controlled examples with synthetic records; do not quote private local settings, logs, project identities or credentials.
 
+## v0.14.0 screenshots
+
+The Notebook example was captured at `38bf46485ee9d371dce825e8bbaa3580ff0a2787`. The six images match the release files. [Capture details](screenshots.md)
+
 ## v0.13.0 screenshots
 
-The Notebook example was captured at `671f297d113076d5c8f363def75d77462e2ccd51`. The four images match the release files. [Capture details](screenshots.md)
+The Notebook example was captured at `671f297d113076d5c8f363def75d77462e2ccd51`. The four images matched the earlier release files. [v0.13.0 screenshots](https://github.com/pphboy/pidone/tree/v0.13.0/docs/assets/screenshots)
 
 ## Historical screenshot source
 
