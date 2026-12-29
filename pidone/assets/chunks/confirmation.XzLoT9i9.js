@@ -1,0 +1,1 @@
+const s="/pidone/screenshots/board.png",n="/pidone/screenshots/planning.png",o="/pidone/screenshots/review.png",e="/pidone/screenshots/preview.png",t="/pidone/screenshots/team.png",p="/pidone/screenshots/settings.png",i="/pidone/screenshots/confirmation.png";export{s as _,n as a,o as b,e as c,t as d,p as e,i as f};
