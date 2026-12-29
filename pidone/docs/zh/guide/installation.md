@@ -1,6 +1,6 @@
 # 安装
 
-[PiDone 0.14.0 GitHub Release](https://github.com/pphboy/pidone/releases/tag/v0.14.0) 提供 Windows x64 和 Linux x64 原生归档，以及可通过 npm 安装的归档。同一版本也可从 npm registry 安装。
+[PiDone 0.16.0 GitHub Release](https://github.com/pphboy/pidone/releases/tag/v0.16.0) 提供 Windows x64 和 Linux x64 原生归档，以及可通过 npm 安装的归档。同一版本也可从 npm registry 安装。
 
 PiDone 支持 Windows x64、Linux x64、macOS Intel（x64）和 macOS Apple Silicon（arm64）。请安装 Node.js 24，并确保 PATH 中有 Git 2.43.0 或更新版本。Windows 使用 Git for Windows。
 
@@ -26,10 +26,18 @@ npx @pphboy/pidone
 node dist/server/cli.js serve
 ```
 
-在 macOS 上，或希望在任一受支持平台运行同一个包时，从 Release 下载 `pphboy-pidone-0.14.0.tgz`，在归档所在目录运行以下命令。
+在 macOS 上，或希望在任一受支持平台运行同一个包时，从 Release 下载 `pphboy-pidone-0.16.0.tgz`，在归档所在目录运行以下命令。
 
 ```sh
-npm exec --yes --package=./pphboy-pidone-0.14.0.tgz -- pidone
+npm exec --yes --package=./pphboy-pidone-0.16.0.tgz -- pidone
+```
+
+## 安装 Chromium
+
+试用 Web 成果和运行浏览器检查时，请安装与 PiDone 0.16.0 匹配的 Playwright Chromium。
+
+```sh
+npx playwright@1.65.0 install chromium
 ```
 
 接着阅读[快速上手](./quick-start)，打开项目并配置模型。安装包发布在 [npm](https://www.npmjs.com/package/@pphboy/pidone)。

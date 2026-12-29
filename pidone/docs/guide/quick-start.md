@@ -12,6 +12,8 @@ Open **Global settings → Models** and add an Anthropic or OpenAI-compatible co
 
 Tell Main what you want to change, including constraints and how to verify it. Review its scope and choose to draft a proposal; inspect the published OpenSpec artifacts, then explicitly choose **Create and run**. Discussion alone does not authorize implementation. PiDone prepares a Task worktree and hands over the reviewed version before publishing the card.
 
-## 4. Follow the result
+## 4. Try a web feature before merging
 
-Open the Task card to follow TODOs, team and public logs. When delivered, use the link in the originating Main conversation and check the actual result and evidence. See [Workflow](./workflow) and [Workbench](./workbench). The website's demonstration is illustrative, not a real Task.
+Select **Require human review before merge** in the proposal before creating the task. When the card reaches **In review**, open it and check the candidate version and evidence. Select **Open preview** to try that version. Choose **Request changes** and describe what needs work, or select **Approve and merge** when you are satisfied. PiDone checks the integrated result again after merging.
+
+[Notebook walkthrough](../demo/) · [Workflow](./workflow) · [Workbench](./workbench)

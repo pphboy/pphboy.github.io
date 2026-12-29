@@ -1,29 +1,47 @@
 # Product walkthrough
 
-These six screenshots show the Notebook example in PiDone 0.14.0. The tasks and logs use sample data. Git branches were created in a temporary repository with a separate data directory. No model was called.
+These seven screenshots show PiDone 0.16.0 in English. The Notebook board uses sample tasks and logs. The saved-search review used a temporary Git repository and a controlled run with actual tests and a browser check. The model endpoints are examples and no live model was called.
 
-## Board and Main conversation
+## Task board and Main conversation
 
-![Board and Main conversation](/screenshots/board.png)
+Discuss a feature while tracking tasks in progress, in review and completed.
 
-## OpenSpec proposal review
+![Task board and Main conversation](/screenshots/board.png)
 
-![OpenSpec proposal review](/screenshots/planning.png)
+## Review the OpenSpec proposal
+
+Read the saved-search checklist. Select manual review before creating the task to try the feature before merging.
+
+![Review the OpenSpec proposal](/screenshots/planning.png)
+
+## Review the candidate
+
+Inspect the tests and Chromium check for v1, then choose Open preview.
+
+![Review the candidate](/screenshots/review.png)
+
+## Try the feature in a separate tab
+
+After reloading, reopen Launch onboarding to restore the query, the Launch tag and two matching notes. Version 1 is still awaiting review.
+
+![Try the feature in a separate tab](/screenshots/preview.png)
 
 ## Team and public execution log
 
+In the separate Search & Tags task, Index and Filters work on the index and filters. Open a log entry for its full command and output.
+
 ![Team and public execution log](/screenshots/team.png)
-
-## Task evolution and Git branches
-
-![Task evolution and Git branches](/screenshots/evolution.png)
 
 ## Global settings and role assignments
 
-![The model library and Worker override](/screenshots/settings.png)
+In this example Main uses GPT, TaskLead uses Claude and Worker uses DeepSeek.
 
-## Review a connection before deletion
+![Global settings and role assignments](/screenshots/settings.png)
 
-![Model connection deletion dialog](/screenshots/confirmation.png)
+## Check role assignments before deleting a model
 
-Follow [Quick start](../guide/quick-start.md) to run PiDone locally. The interactive board on the [home page](../) simulates the workflow in your browser.
+When you try to delete a model assigned to Worker, PiDone prompts you to change the assignment first.
+
+![Check role assignments before deleting a model](/screenshots/confirmation.png)
+
+Follow [Quick start](../guide/quick-start.md) to run PiDone locally, or simulate the workflow on the [home page](../).

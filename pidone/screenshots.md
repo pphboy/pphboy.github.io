@@ -1,14 +1,15 @@
 # Screenshot provenance
 
-The six English screenshots use the built PiDone UI at `38bf46485ee9d371dce825e8bbaa3580ff0a2787`. The subsequent screenshot and version commits brought these images into [v0.14.0](https://github.com/pphboy/pidone/tree/v0.14.0/docs/assets/screenshots). Each website file is a byte-for-byte copy of the corresponding product PNG.
+The website uses seven PNGs from the [PiDone 0.16.0 release](https://github.com/pphboy/pidone/tree/v0.16.0/docs/assets/screenshots). They were captured in English with Playwright Chromium on product commit `3af5cc232fdc23b2e1890e57764a7b50d6ee51ae`. Each website image matches the corresponding product file byte for byte.
 
 | Website | Product file in `docs/assets/screenshots/` | View |
 | --- | --- | --- |
-| `board.png` | `01-workbench.png` | Board and Main conversation |
+| `board.png` | `01-workbench.png` | Task board and Main conversation |
 | `planning.png` | `02-planning.png` | OpenSpec proposal |
-| `team.png` | `03-execution.png` | Team and public execution log |
-| `evolution.png` | `04-evolution.png` | Task evolution |
-| `settings.png` | `05-settings.png` | Global model library and Worker assignment |
-| `confirmation.png` | `06-confirmation.png` | Model deletion confirmation |
+| `team.png` | `03-execution.png` | Team and public log |
+| `settings.png` | `05-settings.png` | Model library and role assignments |
+| `confirmation.png` | `06-confirmation.png` | Deletion blocked by an active assignment |
+| `review.png` | `07-review.png` | Saved Searches review, candidate v1 |
+| `preview.png` | `08-preview.png` | The same candidate in a separate tab |
 
-The capture used a temporary Notebook Git repository, a separate PiDone data directory and the project test server. The setup built on `tests/evolution-fixture.ts` and `tests/project-server.ts` to populate sample task, conversation and execution records with real local Git relationships. Playwright Chromium captured each view at 1600×1000. The settings example uses three sample model connections at `models.example.test`. The dialog was captured before confirming any deletion. No model was called.
+The board and team use sample records in a temporary Git repository. The separate Saved Searches example used the controlled agent fixture and actual Git, browser and test checks. The reviewer opened the preview, saved a query with a tag, reloaded it and verified the two matching notes. Candidate v1 remained pending. The model endpoints are examples. No live model was called.

@@ -16,7 +16,7 @@
 
 在 **全局设置 → MCP** 添加 STDIO 或 Streamable HTTP 服务器，或导入 `mcpServers` JSON。点击「测试连接」，核对本机程序或远程地址后再确认。STDIO 程序以当前用户的权限运行。测试只初始化连接、列出工具并关闭连接。
 
-在 **项目设置 → Agent** 中为 Main、TaskLead 和 Worker 分别选择工具。默认无授权。勾选服务器只选择当前测试列出的工具，也可以逐项选择。保存后，新任务可在提案中缩小授权范围。也可以请 Main 管理 MCP，在原消息下的卡片分别确认测试和授权。 [MCP 使用指南](https://github.com/pphboy/pidone/blob/v0.14.0/docs/usage.md#mcp-服务器)
+在 **项目设置 → Agent** 中为 Main、TaskLead 和 Worker 分别选择工具。默认无授权。勾选服务器只选择当前测试列出的工具，也可以逐项选择。保存后，新任务可在提案中缩小授权范围。也可以请 Main 管理 MCP，在原消息下的卡片分别确认测试和授权。 [MCP 使用指南](https://github.com/pphboy/pidone/blob/v0.16.0/docs/usage.md#mcp-服务器)
 
 ## 比较模型用量
 
@@ -34,4 +34,4 @@
 
 项目登记、模型、Global 记忆、Skills 和 MCP 服务器库 位于 `~/.pidone/`；项目数据位于 `~/.pidone/projects/<ProjectID>/`，Task worktree 位于目标仓库的 `.pidone/worktrees/<TaskID>`。浏览器草稿和偏好独立保存。具体路径见[技术参考](../reference/)。
 
-Worktree 和项目 Runtime **不是操作系统沙箱**：Agent 可以使用原生文件和命令。使用前请审阅权限、模型服务端点与材料。正常停服会停止受管理的预览，但保留文件与报告；服务重启后中断 Task 不会自动续跑。详见[上游使用指南](https://github.com/pphboy/pidone/blob/v0.14.0/docs/usage.md)。
+Worktree 和项目 Runtime **不是操作系统沙箱**：Agent 可以使用原生文件和命令。使用前请审阅权限、模型服务端点与材料。正常停服会停止受管理的预览，但保留文件与报告；服务重启后中断 Task 不会自动续跑。详见[上游使用指南](https://github.com/pphboy/pidone/blob/v0.16.0/docs/usage.md)。

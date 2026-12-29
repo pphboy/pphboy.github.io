@@ -1,7 +1,7 @@
 import { defineConfig, type DefaultTheme } from 'vitepress'
 
 const description =
-  'PiDone is a local-first AI development workbench for reviewed goals and verified engineering delivery.'
+  'Turn your models into an AI dev team. Review a plan, try the result and check the evidence before merging into your local Git repository.'
 const repository = 'https://github.com/pphboy/pidone'
 
 type Page = { text: string; link: string }
@@ -43,7 +43,7 @@ function localeConfig(chinese: boolean): DefaultTheme.Config {
     },
     {
       text: label('Demo', '演示'),
-      items: pages(page('/demo/index', label('Interactive task board', '互动任务看板')))
+      items: pages(page('/demo/index', label('Notebook walkthrough', 'Notebook 产品演示')))
     },
     {
       text: label('Reference', '参考'),
@@ -97,7 +97,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#ffffff' }],
     ['meta', { property: 'og:site_name', content: 'PiDone' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'PiDone | From goal to verified delivery' }],
+    ['meta', { property: 'og:title', content: 'PiDone | Turn your models into an AI dev team' }],
     ['meta', { property: 'og:description', content: description }],
     ['meta', { property: 'og:image', content: 'https://pphboy.github.io/pidone/logo.png' }]
   ],
@@ -111,13 +111,13 @@ export default defineConfig({
     zh: {
       label: '简体中文',
       lang: 'zh-CN',
-      description: 'PiDone 是一个本地优先的 AI 开发工作台，面向经评审的目标与可验证的工程交付。',
+      description: '让常用模型组成一支 AI 开发团队。评审方案，查看检查记录，在合并到本地 Git 仓库前试用 Web 成果。',
       head: [
         [
           'meta',
           {
             property: 'og:description',
-            content: 'PiDone 是一个本地优先的 AI 开发工作台，面向经评审的目标与可验证的工程交付。'
+            content: '让常用模型组成一支 AI 开发团队。评审方案，查看检查记录，在合并到本地 Git 仓库前试用 Web 成果。'
           }
         ]
       ],
