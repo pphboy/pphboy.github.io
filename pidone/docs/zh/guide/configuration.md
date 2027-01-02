@@ -4,6 +4,12 @@
 
 桌面端在左侧选择分类，右侧显示内容。窄屏下可横向滚动分类栏。用方向键、Home 或 End 切换分类，标题栏和导航保持固定。
 
+## 外观
+
+打开「全局设置 → 外观」，选择「跟随系统」「浅色」或「暗色」。点击预览图或用方向键切换，主题立即生效。首次使用或升级后没有保存过主题时，PiDone 默认跟随系统。
+
+同一浏览器中，同一访问地址下的首页和各项目共用主题。固定浅色或暗色后，系统切换明暗时仍保持所选主题。 [外观设置](https://github.com/pphboy/pidone/blob/v0.18.0/docs/usage.md#外观)
+
 ## 模型
 
 在 **全局设置 → 模型** 配置默认连接，以及可选的 Main、TaskLead、Worker 角色覆盖。同一机器同一用户的项目共享模型设置。Key 由本地服务端保存和使用，读取接口不返回已保存明文。修改只对后续从空闲开始的调用生效，不改变正在执行的调用。尚未启用全局模型设置时，已有明确配置且受支持的 Pi 模型仍可使用。
@@ -16,7 +22,7 @@
 
 在 **全局设置 → MCP** 添加 STDIO 或 Streamable HTTP 服务器，或导入 `mcpServers` JSON。点击「测试连接」，核对本机程序或远程地址后再确认。STDIO 程序以当前用户的权限运行。测试只初始化连接、列出工具并关闭连接。
 
-在 **项目设置 → Agent** 中为 Main、TaskLead 和 Worker 分别选择工具。默认无授权。勾选服务器只选择当前测试列出的工具，也可以逐项选择。保存后，新任务可在提案中缩小授权范围。也可以请 Main 管理 MCP，在原消息下的卡片分别确认测试和授权。 [MCP 使用指南](https://github.com/pphboy/pidone/blob/v0.16.0/docs/usage.md#mcp-服务器)
+在 **项目设置 → Agent** 中为 Main、TaskLead 和 Worker 分别选择工具。默认无授权。勾选服务器只选择当前测试列出的工具，也可以逐项选择。保存后，新任务可在提案中缩小授权范围。也可以请 Main 管理 MCP，在原消息下的卡片分别确认测试和授权。 [MCP 使用指南](https://github.com/pphboy/pidone/blob/v0.18.0/docs/usage.md#mcp-服务器)
 
 ## 比较模型用量
 
@@ -26,7 +32,13 @@
 
 在 **全局设置 → Skills** 创建或导入包含有效 `SKILL.md` 和支持文件的目录到用户级共享库。在 **项目设置 → Agent** 为当前项目的各角色选择 Skills；所有 Worker 共用 Worker 选择。导入不会自动分配。活动调用保持已接受的配置；正在被调用引用的 Skill 不能通过管理器修改或删除。
 
-记忆库按角色分为 Project 和 Global 范围。你可以直接编辑；Main 提出的修改须由你明确确认。TaskLead 和 Worker 按需读取各自组。Task 保存的记忆快照只表示成功读取，不代表模型一定采纳。
+在「项目设置 → Agent」中，可以对照查看 Main、TaskLead 和 Worker 的 Skills、MCP、角色指令与思考级别。宽屏上三列并排，窄屏上按角色纵向排列。 [Agent 设置](https://github.com/pphboy/pidone/blob/v0.18.0/docs/usage.md#项目-skills-与-agent-设置)
+
+在左栏打开「记忆库」并选择角色。清单每行显示标题、摘录、类型和范围。搜索会匹配完整标题和正文，还可按类型和范围筛选。命中正文时，摘录会显示匹配位置附近的原文。
+
+点击「+」新建记忆，或点击列表行打开编辑小窗。关闭小窗后保留筛选条件和阅读位置。保存失败时草稿仍在。Main 提出的变更需要你在 Chat 中确认，修改时可在卡片上对照变更前后的内容。 [记忆库指南](https://github.com/pphboy/pidone/blob/v0.18.0/docs/usage.md#记忆库)
+
+TaskLead 和 Worker 按需读取各自组。Task 保存的记忆快照记录模型当时收到的内容。如果条目仍存在，可从 Task 的资料记录中打开当前版本。
 
 在记忆库删除条目时，先核对确认窗口中的标题。删除成功后，焦点移到下一条可见记忆，没有下一条时移到上一条。列表为空时，焦点回到搜索框。
 
@@ -34,4 +46,4 @@
 
 项目登记、模型、Global 记忆、Skills 和 MCP 服务器库 位于 `~/.pidone/`；项目数据位于 `~/.pidone/projects/<ProjectID>/`，Task worktree 位于目标仓库的 `.pidone/worktrees/<TaskID>`。浏览器草稿和偏好独立保存。具体路径见[技术参考](../reference/)。
 
-Worktree 和项目 Runtime **不是操作系统沙箱**：Agent 可以使用原生文件和命令。使用前请审阅权限、模型服务端点与材料。正常停服会停止受管理的预览，但保留文件与报告；服务重启后中断 Task 不会自动续跑。详见[上游使用指南](https://github.com/pphboy/pidone/blob/v0.16.0/docs/usage.md)。
+Worktree 和项目 Runtime **不是操作系统沙箱**：Agent 可以使用原生文件和命令。使用前请审阅权限、模型服务端点与材料。正常停服会停止受管理的预览，但保留文件与报告；服务重启后中断 Task 不会自动续跑。详见[上游使用指南](https://github.com/pphboy/pidone/blob/v0.18.0/docs/usage.md)。

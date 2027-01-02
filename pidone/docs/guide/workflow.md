@@ -14,7 +14,7 @@ You can ask the Task conversation about progress or discuss work within the conf
 
 Before creating a task, select models, Skills and MCP tools for TaskLead and Worker in the proposal. Save frequently used model and Skill combinations as personal presets for other projects.
 
-For an existing task, open **Team**, select the sliders next to **Members**, then choose **Adjust team for this task**. Apply **Models and Skills** together and **MCP** separately. You can add tools within the current project grants for each role. Review the changes and when they take effect, then select ✓. [Execution presets and task handoff](https://github.com/pphboy/pidone/blob/v0.16.0/docs/usage.en.md#execution-presets-and-task-handoff)
+For an existing task, open **Team**, select the sliders next to **Members**, then choose **Adjust team for this task**. Apply **Models and Skills** together and **MCP** separately. You can add tools within the current project grants for each role. Review the changes and when they take effect, then select ✓. [Execution presets and task handoff](https://github.com/pphboy/pidone/blob/v0.18.0/docs/usage.en.md#execution-presets-and-task-handoff)
 
 ## Verify and deliver
 
